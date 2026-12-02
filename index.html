@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════════════════════╗
+  ║  GABONETAKO ETXEA · LA CASA DE LA NAVIDAD DE IRUN — Landing 2026/2027     ║
+  ╚══════════════════════════════════════════════════════════════════════════╝
+
+  CÓMO PERSONALIZAR ESTA PÁGINA
+  1. FOTOS · Busca «REEMPLAZAR CON FOTO REAL». Cada hueco tiene una ruta (src) que
+     ya apunta a la carpeta /img con un nombre descriptivo. Basta con guardar tu foto
+     con ese nombre junto a este archivo (p. ej. img/sala-1-fabrica-juguetes.jpg) o
+     cambiar el src. Mientras la foto no exista se muestra una ilustración temática.
+     Truco: abre la página con ?fotos al final de la URL para ver el nombre y la
+     medida recomendada de cada hueco.
+  2. TAQUILLA · En el script del final, CONFIG.urlTaquilla. Mientras esté vacío, los
+     botones de compra llevan a la sección #entradas.
+  3. FECHAS Y HORARIOS · También en CONFIG (calendario, horario habitual y especial).
+  4. EUSKERA · Los textos en euskera están en TEXTOS.eu (script del final).
+     Conviene que los revise el servicio de euskera antes de publicar.
+  5. TAILWIND · Se usa Tailwind CSS v4 por CDN (cómodo para editar). Para producción
+     puedes compilarlo con la CLI de Tailwind y sustituir el <script> del CDN.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabonetako Etxea · La Casa de la Navidad de Irun</title>
+<meta name="description" content="Recorrido teatralizado y bilingüe por las salas secretas de la Navidad en el Palacio Ikust Alaia de Irun. Del 5 de diciembre de 2026 al 3 de enero de 2027. Entradas desde 3 €.">
+<meta name="theme-color" content="#0B281E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="eu_ES">
+<meta property="og:title" content="Gabonetako Etxea · La Casa de la Navidad de Irun">
+<meta property="og:description" content="Un recorrido teatralizado y bilingüe por las salas secretas de la Navidad, del 5 de diciembre al 3 de enero en el Palacio Ikust Alaia.">
+<!-- REEMPLAZAR: imagen para compartir en redes (1200 × 630 px). Al publicar, usa una URL absoluta. -->
+<meta property="og:image" content="img/compartir-gabonetako-etxea.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B281E'/%3E%3Cpath d='M16 5.5l2.6 6.3 6.8.6-5.2 4.4 1.6 6.6L16 19.9l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.6z' fill='%23E5B85C'/%3E%3C/svg%3E">
+
+<!-- Tipografías: Fraunces (titulares) + Plus Jakarta Sans (textos prácticos) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+<!-- Tailwind CSS v4 (Play CDN). Paleta y fuentes disponibles como clases: bg-noche, text-oro, font-display… -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-noche: #0B281E;
+    --color-noche-honda: #04130D;
+    --color-noche-alta: #133E2F;
+    --color-papel: #FAF5EB;
+    --color-papel-honda: #F0E5CF;
+    --color-terciopelo: #9E1B24;
+    --color-terciopelo-luz: #B8222C;
+    --color-oro: #E5B85C;
+    --color-oro-tinta: #A9792A;
+    --color-oro-claro: #F6E3B4;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  }
+</style>
+<!-- Respaldo: CSS de Tailwind ya compilado para que la página se vea bien aunque el CDN no cargue.
+     Si publicas sin CDN (recomendado en producción), regenera este bloque con la CLI de Tailwind. -->
+<style id="tailwind-respaldo">@layer properties; @layer theme, base, components, utilities; @layer theme { :root, :host { --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; --spacing: 0.25rem; --container-xs: 20rem; --container-xl: 36rem; --container-2xl: 42rem; --container-3xl: 48rem; --container-6xl: 72rem; --container-7xl: 80rem; --text-2xl: 1.5rem; --text-2xl--line-height: calc(2 / 1.5); --font-weight-medium: 500; --font-weight-semibold: 600; --leading-tight: 1.25; --leading-snug: 1.375; --leading-relaxed: 1.625; --ease-out: cubic-bezier(0, 0, 0.2, 1); --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1); --default-font-family: var(--font-sans); --default-mono-font-family: var(--font-mono); --color-noche: #0B281E; --color-papel: #FAF5EB; --color-oro: #E5B85C; --color-oro-claro: #F6E3B4; --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif; } } @layer base { *, ::after, ::before, ::backdrop, ::file-selector-button { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; } html, :host { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"); font-feature-settings: var(--default-font-feature-settings, normal); font-variation-settings: var(--default-font-variation-settings, normal); -webkit-tap-highlight-color: transparent; } hr { height: 0; color: inherit; border-top-width: 1px; } abbr:where([title]) { -webkit-text-decoration: underline dotted; text-decoration: underline dotted; } h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; } a { color: inherit; -webkit-text-decoration: inherit; text-decoration: inherit; } b, strong { font-weight: bolder; } code, kbd, samp, pre { font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace); font-feature-settings: var(--default-mono-font-feature-settings, normal); font-variation-settings: var(--default-mono-font-variation-settings, normal); font-size: 1em; } small { font-size: 80%; } sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; } sub { bottom: -0.25em; } sup { top: -0.5em; } table { text-indent: 0; border-color: inherit; border-collapse: collapse; } :-moz-focusring:where(:not(iframe)) { outline: auto; } progress { vertical-align: baseline; } summary { display: list-item; } ol, ul, menu { list-style: none; } img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; } img, video { max-width: 100%; height: auto; } button, input, select, optgroup, textarea, ::file-selector-button { font: inherit; font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; border-radius: 0; background-color: transparent; opacity: 1; } :where(select:is([multiple], [size])) optgroup { font-weight: bolder; } :where(select:is([multiple], [size])) optgroup option { padding-inline-start: 20px; } ::file-selector-button { margin-inline-end: 4px; } ::placeholder { opacity: 1; } @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) { ::placeholder { color: currentcolor; @supports (color: color-mix(in lab, red, red)) { color: color-mix(in oklab, currentcolor 50%, transparent); } } } textarea { resize: vertical; } ::-webkit-search-decoration { -webkit-appearance: none; } ::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit; } ::-webkit-datetime-edit { display: inline-flex; } ::-webkit-datetime-edit-fields-wrapper { padding: 0; } ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field { padding-block: 0; } ::-webkit-calendar-picker-indicator { line-height: 1; } :-moz-ui-invalid { box-shadow: none; } button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button { appearance: button; } ::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; } [hidden]:where(:not([hidden="until-found"])) { display: none !important; } } @layer utilities { .visible { visibility: visible; } .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0; } .fixed { position: fixed; } .inset-x-0 { inset-inline: 0px; } .top-0 { top: 0px; } .z-50 { z-index: 50; } .mx-auto { margin-inline: auto; } .mt-1 { margin-top: var(--spacing); } .mt-1\.5 { margin-top: calc(var(--spacing) * 1.5); } .mt-2 { margin-top: calc(var(--spacing) * 2); } .mt-3 { margin-top: calc(var(--spacing) * 3); } .mt-4 { margin-top: calc(var(--spacing) * 4); } .mt-5 { margin-top: calc(var(--spacing) * 5); } .mt-6 { margin-top: calc(var(--spacing) * 6); } .mt-7 { margin-top: calc(var(--spacing) * 7); } .mt-8 { margin-top: calc(var(--spacing) * 8); } .mt-12 { margin-top: calc(var(--spacing) * 12); } .mt-14 { margin-top: calc(var(--spacing) * 14); } .mr-auto { margin-right: auto; } .block { display: block; } .flex { display: flex; } .grid { display: grid; } .hidden { display: none; } .inline-flex { display: inline-flex; } .aspect-\[4\/3\] { aspect-ratio: 4/3; } .aspect-square { aspect-ratio: 1 / 1; } .size-7 { width: calc(var(--spacing) * 7); height: calc(var(--spacing) * 7); } .size-8 { width: calc(var(--spacing) * 8); height: calc(var(--spacing) * 8); } .h-\[72px\] { height: 72px; } .h-auto { height: auto; } .w-full { width: 100%; } .max-w-2xl { max-width: var(--container-2xl); } .max-w-3xl { max-width: var(--container-3xl); } .max-w-6xl { max-width: var(--container-6xl); } .max-w-7xl { max-width: var(--container-7xl); } .max-w-\[40rem\] { max-width: 40rem; } .max-w-xl { max-width: var(--container-xl); } .max-w-xs { max-width: var(--container-xs); } .min-w-0 { min-width: 0px; } .shrink-0 { flex-shrink: 0; } .transform { transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,); } .resize { resize: both; } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .items-center { align-items: center; } .justify-between { justify-content: space-between; } .gap-1\.5 { gap: calc(var(--spacing) * 1.5); } .gap-2 { gap: calc(var(--spacing) * 2); } .gap-2\.5 { gap: calc(var(--spacing) * 2.5); } .gap-3 { gap: calc(var(--spacing) * 3); } .gap-4 { gap: calc(var(--spacing) * 4); } .gap-5 { gap: calc(var(--spacing) * 5); } .gap-6 { gap: calc(var(--spacing) * 6); } .gap-7 { gap: calc(var(--spacing) * 7); } .gap-8 { gap: calc(var(--spacing) * 8); } .gap-10 { gap: calc(var(--spacing) * 10); } .gap-12 { gap: calc(var(--spacing) * 12); } .gap-x-4 { column-gap: calc(var(--spacing) * 4); } .gap-x-5 { column-gap: calc(var(--spacing) * 5); } .gap-y-2 { row-gap: calc(var(--spacing) * 2); } .gap-y-9 { row-gap: calc(var(--spacing) * 9); } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rounded-full { border-radius: calc(infinity * 1px); } .border-t { border-top-style: var(--tw-border-style); border-top-width: 1px; } .border-oro\/15 { border-color: color-mix(in srgb, #E5B85C 15%, transparent); @supports (color: color-mix(in lab, red, red)) { border-color: color-mix(in oklab, var(--color-oro) 15%, transparent); } } .px-5 { padding-inline: calc(var(--spacing) * 5); } .py-6 { padding-block: calc(var(--spacing) * 6); } .py-14 { padding-block: calc(var(--spacing) * 14); } .font-display { font-family: var(--font-display); } .text-2xl { font-size: var(--text-2xl); line-height: var(--tw-leading, var(--text-2xl--line-height)); } .text-\[\.9rem\] { font-size: .9rem; } .text-\[\.78rem\] { font-size: .78rem; } .text-\[\.82rem\] { font-size: .82rem; } .text-\[\.92rem\] { font-size: .92rem; } .text-\[\.95rem\] { font-size: .95rem; } .text-\[1\.05rem\] { font-size: 1.05rem; } .text-\[1\.6rem\] { font-size: 1.6rem; } .text-\[1\.15rem\] { font-size: 1.15rem; } .text-\[1\.25rem\] { font-size: 1.25rem; } .text-\[1\.35rem\] { font-size: 1.35rem; } .leading-none { --tw-leading: 1; line-height: 1; } .leading-relaxed { --tw-leading: var(--leading-relaxed); line-height: var(--leading-relaxed); } .leading-snug { --tw-leading: var(--leading-snug); line-height: var(--leading-snug); } .leading-tight { --tw-leading: var(--leading-tight); line-height: var(--leading-tight); } .font-medium { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); } .font-semibold { --tw-font-weight: var(--font-weight-semibold); font-weight: var(--font-weight-semibold); } .text-noche\/70 { color: color-mix(in srgb, #0B281E 70%, transparent); @supports (color: color-mix(in lab, red, red)) { color: color-mix(in oklab, var(--color-noche) 70%, transparent); } } .text-oro { color: var(--color-oro); } .text-oro-claro { color: var(--color-oro-claro); } .text-papel\/55 { color: color-mix(in srgb, #FAF5EB 55%, transparent); @supports (color: color-mix(in lab, red, red)) { color: color-mix(in oklab, var(--color-papel) 55%, transparent); } } .text-papel\/65 { color: color-mix(in srgb, #FAF5EB 65%, transparent); @supports (color: color-mix(in lab, red, red)) { color: color-mix(in oklab, var(--color-papel) 65%, transparent); } } .text-papel\/70 { color: color-mix(in srgb, #FAF5EB 70%, transparent); @supports (color: color-mix(in lab, red, red)) { color: color-mix(in oklab, var(--color-papel) 70%, transparent); } } .text-papel\/75 { color: color-mix(in srgb, #FAF5EB 75%, transparent); @supports (color: color-mix(in lab, red, red)) { color: color-mix(in oklab, var(--color-papel) 75%, transparent); } } .text-papel\/80 { color: color-mix(in srgb, #FAF5EB 80%, transparent); @supports (color: color-mix(in lab, red, red)) { color: color-mix(in oklab, var(--color-papel) 80%, transparent); } } .lining-nums { --tw-numeric-figure: lining-nums; font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,); } .filter { filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,); } .ease-in-out { --tw-ease: var(--ease-in-out); transition-timing-function: var(--ease-in-out); } .ease-out { --tw-ease: var(--ease-out); transition-timing-function: var(--ease-out); } @media (width >= 420px) { .min-\[420px\]\:inline { display: inline; } } @media (width >= 40rem) { .sm\:inline-flex { display: inline-flex; } .sm\:size-8 { width: calc(var(--spacing) * 8); height: calc(var(--spacing) * 8); } .sm\:w-auto { width: auto; } .sm\:flex-row { flex-direction: row; } .sm\:flex-wrap { flex-wrap: wrap; } .sm\:items-center { align-items: center; } .sm\:justify-between { justify-content: space-between; } .sm\:gap-4 { gap: calc(var(--spacing) * 4); } .sm\:gap-x-8 { column-gap: calc(var(--spacing) * 8); } .sm\:px-8 { padding-inline: calc(var(--spacing) * 8); } .sm\:text-\[1\.25rem\] { font-size: 1.25rem; } } @media (width >= 48rem) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .md\:grid-cols-\[1\.7fr_1fr\] { grid-template-columns: 1.7fr 1fr; } } @media (width >= 64rem) { .lg\:col-span-5 { grid-column: span 5 / span 5; } .lg\:col-span-7 { grid-column: span 7 / span 7; } .lg\:col-span-12 { grid-column: span 12 / span 12; } .lg\:ml-6 { margin-left: calc(var(--spacing) * 6); } .lg\:flex { display: flex; } .lg\:hidden { display: none; } .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } .lg\:gap-10 { gap: calc(var(--spacing) * 10); } .lg\:gap-14 { gap: calc(var(--spacing) * 14); } .lg\:gap-x-12 { column-gap: calc(var(--spacing) * 12); } .lg\:gap-y-14 { row-gap: calc(var(--spacing) * 14); } .lg\:px-12 { padding-inline: calc(var(--spacing) * 12); } } } @property --tw-rotate-x { syntax: "*"; inherits: false; } @property --tw-rotate-y { syntax: "*"; inherits: false; } @property --tw-rotate-z { syntax: "*"; inherits: false; } @property --tw-skew-x { syntax: "*"; inherits: false; } @property --tw-skew-y { syntax: "*"; inherits: false; } @property --tw-border-style { syntax: "*"; inherits: false; initial-value: solid; } @property --tw-leading { syntax: "*"; inherits: false; } @property --tw-font-weight { syntax: "*"; inherits: false; } @property --tw-ordinal { syntax: "*"; inherits: false; } @property --tw-slashed-zero { syntax: "*"; inherits: false; } @property --tw-numeric-figure { syntax: "*"; inherits: false; } @property --tw-numeric-spacing { syntax: "*"; inherits: false; } @property --tw-numeric-fraction { syntax: "*"; inherits: false; } @property --tw-blur { syntax: "*"; inherits: false; } @property --tw-brightness { syntax: "*"; inherits: false; } @property --tw-contrast { syntax: "*"; inherits: false; } @property --tw-grayscale { syntax: "*"; inherits: false; } @property --tw-hue-rotate { syntax: "*"; inherits: false; } @property --tw-invert { syntax: "*"; inherits: false; } @property --tw-opacity { syntax: "*"; inherits: false; } @property --tw-saturate { syntax: "*"; inherits: false; } @property --tw-sepia { syntax: "*"; inherits: false; } @property --tw-drop-shadow { syntax: "*"; inherits: false; } @property --tw-drop-shadow-color { syntax: "*"; inherits: false; } @property --tw-drop-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; } @property --tw-drop-shadow-size { syntax: "*"; inherits: false; } @property --tw-ease { syntax: "*"; inherits: false; } @layer properties { @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) { *, ::before, ::after, ::backdrop { --tw-rotate-x: initial; --tw-rotate-y: initial; --tw-rotate-z: initial; --tw-skew-x: initial; --tw-skew-y: initial; --tw-border-style: solid; --tw-leading: initial; --tw-font-weight: initial; --tw-ordinal: initial; --tw-slashed-zero: initial; --tw-numeric-figure: initial; --tw-numeric-spacing: initial; --tw-numeric-fraction: initial; --tw-blur: initial; --tw-brightness: initial; --tw-contrast: initial; --tw-grayscale: initial; --tw-hue-rotate: initial; --tw-invert: initial; --tw-opacity: initial; --tw-saturate: initial; --tw-sepia: initial; --tw-drop-shadow: initial; --tw-drop-shadow-color: initial; --tw-drop-shadow-alpha: 100%; --tw-drop-shadow-size: initial; --tw-ease: initial; } } }</style>
+
+<script>
+  /* Arranque temprano: activa animaciones y gestiona las fotos.
+     Si una foto todavía no existe en /img, se oculta y queda a la vista la ilustración de respaldo. */
+  document.documentElement.classList.add('js');
+  if (/[?&]fotos\b/.test(location.search)) document.documentElement.classList.add('ver-huecos');
+  document.addEventListener('load', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('ph-img')) t.classList.add('is-loaded');
+  }, true);
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('ph-img')) { t.hidden = true; t.classList.add('is-missing'); }
+  }, true);
+</script>
+<noscript><style>.ph-img{opacity:1!important}.revelar,.intro,.intro-luz{opacity:1!important;transform:none!important}</style></noscript>
+
+<style>
+/* Orden de capas: los estilos propios van en «components» para que las utilidades de Tailwind puedan sobrescribirlos */
+@layer theme, base, components, utilities;
+
+:root {
+  --ge-noche: #0B281E;          /* verde bosque nocturno — fondo principal */
+  --ge-noche-honda: #04130D;
+  --ge-noche-alta: #133E2F;
+  --ge-papel: #FAF5EB;          /* crema pergamino — bloques de lectura */
+  --ge-papel-honda: #F0E5CF;
+  --ge-papel-clara: #FFFDF7;
+  --ge-terciopelo: #9E1B24;     /* rojo terciopelo — CTAs y detalles festivos */
+  --ge-terciopelo-luz: #B8222C; /* hover luminoso */
+  --ge-terciopelo-honda: #6F1219;
+  --ge-oro: #E5B85C;            /* dorado champán — bordes, estrellas, sellos */
+  --ge-oro-tinta: #A9792A;      /* dorado legible sobre crema */
+  --ge-oro-claro: #F6E3B4;
+  --ge-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --ge-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ge-nav: 72px;
+  --ge-curva: cubic-bezier(.2, .7, .2, 1);
+  --ge-grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .12 .16 0 0 0 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ge-estrellas:
+    radial-gradient(1.3px 1.3px at 24px 36px, rgba(250,245,235,.75), transparent),
+    radial-gradient(1px 1px at 96px 128px, rgba(250,245,235,.5), transparent),
+    radial-gradient(1.6px 1.6px at 172px 64px, rgba(246,227,180,.75), transparent),
+    radial-gradient(1px 1px at 236px 188px, rgba(250,245,235,.45), transparent),
+    radial-gradient(1.2px 1.2px at 132px 228px, rgba(250,245,235,.55), transparent),
+    radial-gradient(1px 1px at 282px 92px, rgba(246,227,180,.5), transparent);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--ge-nav) + 16px); -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--ge-noche); color: var(--ge-papel); font-family: var(--ge-sans);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; overflow-x: clip;
+  }
+  ::selection { background: rgba(229, 184, 92, .35); }
+  :focus-visible { outline: 2px solid var(--ge-oro); outline-offset: 3px; }
+  .papel :focus-visible, .pasaporte :focus-visible, .panel-dia :focus-visible { outline-color: var(--ge-terciopelo); }
+  html.sin-scroll { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+
+  /* ───────── Tipografía y secciones ───────── */
+  .titulo-seccion {
+    font-family: var(--ge-serif); font-weight: 500; font-size: clamp(2.15rem, 1.5rem + 2.6vw, 3.6rem);
+    line-height: 1.04; letter-spacing: -.018em; text-wrap: balance;
+  }
+  .texto-seccion { font-size: clamp(1.03rem, .98rem + .25vw, 1.15rem); line-height: 1.7; max-width: 60ch; text-wrap: pretty; color: rgba(250, 245, 235, .8); }
+  .papel .texto-seccion { color: rgba(11, 40, 30, .76); }
+
+  .seccion { position: relative; padding-block: clamp(5rem, 3.6rem + 5vw, 8.5rem); }
+  .noche-cielo {
+    background-color: var(--ge-noche);
+    background-image:
+      radial-gradient(60rem 30rem at 88% 4%, rgba(229, 184, 92, .07), transparent 70%),
+      radial-gradient(50rem 34rem at 0% 100%, rgba(158, 27, 36, .14), transparent 70%);
+  }
+  .noche-cielo::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: var(--ge-estrellas); background-size: 300px 260px;
+  }
+  .noche-cielo > * { position: relative; }
+  .seccion-continua { background-color: var(--ge-noche); background-image: radial-gradient(50rem 34rem at 100% 100%, rgba(158, 27, 36, .13), transparent 70%); }
+  .papel { z-index: 1; color: var(--ge-noche); background-color: var(--ge-papel); background-image: var(--ge-grano); }
+
+  /* Festón de papel (bordes festoneados entre bloques crema y verdes) */
+  .feston::before, .feston::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 14px; pointer-events: none;
+    background-color: var(--ge-papel); background-image: var(--ge-grano);
+  }
+  .feston::before {
+    top: -13px;
+    -webkit-mask: radial-gradient(circle at 14px 14px, #000 13px, #0000 13.6px) 0 0 / 28px 14px repeat-x;
+            mask: radial-gradient(circle at 14px 14px, #000 13px, #0000 13.6px) 0 0 / 28px 14px repeat-x;
+  }
+  .feston::after {
+    bottom: -13px;
+    -webkit-mask: radial-gradient(circle at 14px 0, #000 13px, #0000 13.6px) 0 0 / 28px 14px repeat-x;
+            mask: radial-gradient(circle at 14px 0, #000 13px, #0000 13.6px) 0 0 / 28px 14px repeat-x;
+  }
+
+  /* ───────── Botones ───────── */
+  .btn {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3rem; padding: .75rem 1.5rem; border-radius: 999px;
+    font-family: var(--ge-sans); font-weight: 700; font-size: .97rem; line-height: 1.15; letter-spacing: .005em;
+    text-align: center; text-decoration: none; cursor: pointer;
+    transition: transform .3s var(--ge-curva), box-shadow .35s ease, background-color .3s ease, color .3s ease;
+  }
+  .btn svg { width: 1.15rem; height: 1.15rem; flex: none; }
+  .btn-sm { min-height: 2.5rem; padding: .5rem 1.05rem; font-size: .875rem; }
+  .btn-lg { min-height: 3.5rem; padding: .95rem 1.85rem; font-size: 1.02rem; }
+  .btn-xl { min-height: 3.9rem; padding: 1.05rem 2.2rem; font-size: 1.08rem; }
+
+  .btn-primario {
+    background: var(--ge-terciopelo); color: #FFF8EE;
+    box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .45), inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 26px -14px rgba(158, 27, 36, .95);
+  }
+  .btn-primario::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 226, 160, .42) 50%, transparent 75%);
+    transform: translateX(-120%); transition: transform .9s var(--ge-curva);
+  }
+  .btn-fantasma {
+    color: var(--ge-papel); background: rgba(4, 19, 13, .35);
+    box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .6);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .btn-oro { color: var(--ge-oro); box-shadow: inset 0 0 0 1.5px var(--ge-oro); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  @media (hover: hover) {
+    .btn-primario:hover {
+      background: var(--ge-terciopelo-luz); transform: translateY(-2px);
+      box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .85), inset 0 1px 0 rgba(255, 255, 255, .2), 0 16px 30px -12px rgba(184, 34, 44, .9), 0 0 38px -4px rgba(229, 184, 92, .55);
+    }
+    .btn-primario:hover::after { transform: translateX(120%); }
+    .btn-fantasma:hover { background: rgba(229, 184, 92, .12); transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .95), 0 0 32px -6px rgba(229, 184, 92, .5); }
+    .btn-oro:hover { background: var(--ge-oro); color: var(--ge-noche); transform: translateY(-2px); box-shadow: 0 0 36px -6px rgba(229, 184, 92, .7); }
+    .btn-latido:hover { animation: none; }
+  }
+  /* Luz cálida que «respira» solo en el botón principal del hero */
+  .btn-latido { animation: latido 4.5s ease-in-out 2.6s infinite; }
+
+  /* ───────── Cabecera ───────── */
+  .salto {
+    position: fixed; left: 1rem; top: 1rem; z-index: 90; padding: .7rem 1rem; border-radius: .6rem;
+    background: var(--ge-papel); color: var(--ge-noche); font-weight: 700;
+  }
+  .salto:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+  .cabecera { transition: background-color .4s ease, box-shadow .4s ease; }
+  .cabecera.is-scrolled, .cabecera.menu-abierto {
+    background: rgba(4, 19, 13, .86); box-shadow: 0 1px 0 rgba(229, 184, 92, .18);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  }
+  .logo-texto { font-family: var(--ge-serif); font-weight: 600; letter-spacing: -.01em; }
+  .nav-enlace { position: relative; padding: .4rem 0; font-size: .93rem; font-weight: 500; color: rgba(250, 245, 235, .78); transition: color .25s; }
+  .nav-enlace::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -.1rem; height: 1.5px; border-radius: 2px;
+    background: var(--ge-oro); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ge-curva);
+  }
+  .nav-enlace:hover, .nav-enlace.is-activo { color: var(--ge-papel); }
+  .nav-enlace:hover::after, .nav-enlace.is-activo::after { transform: scaleX(1); }
+  .idiomas { display: inline-flex; align-items: center; font-size: .82rem; font-weight: 700; letter-spacing: .04em; }
+  .idioma-btn { min-width: 2.25rem; min-height: 2.5rem; padding: 0 .35rem; border-radius: .5rem; color: rgba(250, 245, 235, .55); cursor: pointer; transition: color .25s; }
+  .idioma-btn:hover { color: var(--ge-papel); }
+  .idioma-btn[aria-pressed="true"] { color: var(--ge-oro); }
+  .idiomas-sep { color: rgba(229, 184, 92, .4); }
+  .btn-menu { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .45); }
+  .btn-menu-lineas, .btn-menu-lineas::before { display: block; width: 1.1rem; height: 1.5px; border-radius: 2px; background: var(--ge-papel); transition: transform .3s ease; }
+  .btn-menu-lineas { position: relative; transform: translateY(-3px); }
+  .btn-menu-lineas::before { content: ""; position: absolute; left: 0; top: 6px; }
+  .btn-menu[aria-expanded="true"] .btn-menu-lineas { transform: rotate(45deg); }
+  .btn-menu[aria-expanded="true"] .btn-menu-lineas::before { transform: translateY(-6px) rotate(-90deg); }
+  .menu-movil { padding: .25rem 1.25rem 1.5rem; border-top: 1px solid rgba(229, 184, 92, .15); }
+  .nav-movil { display: block; padding: .8rem 0; font-family: var(--ge-serif); font-size: 1.55rem; line-height: 1.2; border-bottom: 1px solid rgba(250, 245, 235, .08); }
+
+  /* ───────── Hero ───────── */
+  .hero {
+    position: relative; isolation: isolate; display: flex; align-items: flex-start;
+    min-height: max(100svh, 40rem); padding-top: calc(var(--ge-nav) + 2.5rem); padding-bottom: 4rem;
+  }
+  .hero-fondo {
+    position: absolute; inset: 0; z-index: -1; overflow: hidden;
+    background-color: var(--ge-noche-honda); background-image: var(--ge-estrellas); background-size: 300px 260px;
+  }
+  .hero-arte { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-foto { object-position: 62% 50%; }
+  .hero-velo {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(4, 19, 13, .88) 0%, rgba(4, 19, 13, .74) 40%, rgba(4, 19, 13, .18) 64%, rgba(11, 40, 30, .3) 86%, var(--ge-noche) 100%);
+  }
+  .hero-marco {
+    position: absolute; z-index: 1; inset: calc(var(--ge-nav) + .35rem) .6rem .6rem;
+    border: 1px solid rgba(229, 184, 92, .36); border-radius: 1.1rem; pointer-events: none;
+  }
+  .hero-marco i {
+    position: absolute; width: .9rem; height: .9rem; background: var(--ge-oro);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  }
+  .hero-marco i:nth-child(1) { left: -.45rem; top: -.45rem; }
+  .hero-marco i:nth-child(2) { right: -.45rem; top: -.45rem; }
+  .hero-marco i:nth-child(3) { left: -.45rem; bottom: -.45rem; }
+  .hero-marco i:nth-child(4) { right: -.45rem; bottom: -.45rem; }
+  .hero-contenido { position: relative; z-index: 2; }
+  .hero-insignia {
+    display: inline-flex; align-items: center; gap: .55rem; padding: .5rem .95rem .5rem .8rem; border-radius: 999px;
+    border: 1px solid rgba(229, 184, 92, .5); background: rgba(4, 19, 13, .5); color: var(--ge-oro);
+    font-size: .875rem; font-weight: 600; letter-spacing: .01em;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .hero-insignia svg { width: 1rem; height: 1rem; flex: none; }
+  .hero-titulo { margin-top: 1.5rem; font-family: var(--ge-serif); }
+  .hero-nombre {
+    display: block; font-size: clamp(3rem, 1.6rem + 6.2vw, 6.9rem); font-weight: 600; line-height: .93; letter-spacing: -.028em;
+    text-shadow: 0 0 28px rgba(229, 184, 92, .28);
+  }
+  .hero-lema {
+    display: block; max-width: 18em; margin-top: 1rem; font-size: clamp(1.5rem, 1.05rem + 1.8vw, 2.5rem); font-weight: 400;
+    line-height: 1.14; letter-spacing: -.01em; color: rgba(250, 245, 235, .92); text-wrap: balance;
+  }
+  .hero-texto { max-width: 34rem; margin-top: 1.5rem; font-size: clamp(1.02rem, .96rem + .3vw, 1.15rem); line-height: 1.7; color: rgba(250, 245, 235, .82); text-wrap: pretty; }
+  .hero-texto strong { color: var(--ge-papel); font-weight: 600; }
+  .hero-estado { display: flex; align-items: center; gap: .65rem; margin-top: 1.4rem; font-size: .92rem; font-weight: 600; color: var(--ge-oro); }
+  .hero-estado::before {
+    content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ge-oro);
+    box-shadow: 0 0 0 4px rgba(229, 184, 92, .18), 0 0 14px rgba(229, 184, 92, .8);
+  }
+  /* Luces de la ilustración que se encienden al cargar */
+  .hero-arte .h-luz { animation: encenderLuz 1.3s ease both; animation-delay: var(--d, .4s); }
+  .hero-arte .h-titila { animation: titilar 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+  /* Aparición del hero (un único momento orquestado) */
+  .js .intro { animation: introSube .9s var(--ge-curva) both; animation-delay: var(--d, 0s); }
+  .js .intro-luz { animation: introLuz 1.7s var(--ge-curva) both; animation-delay: var(--d, 0s); }
+  .js .hero-marco { animation: marco 1.6s var(--ge-curva) .1s both; }
+
+  /* Aparición suave al hacer scroll */
+  .js .revelar { opacity: 0; transform: translateY(1.25rem); transition: opacity .9s var(--ge-curva), transform .9s var(--ge-curva); transition-delay: var(--d, 0s); }
+  .js .revelar.is-visible { opacity: 1; transform: none; }
+
+  /* Brillo dorado que sigue al cursor */
+  .brillo { --mx: 50%; --my: 50%; }
+  .brillo::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(22rem circle at var(--mx) var(--my), rgba(229, 184, 92, .2), rgba(229, 184, 92, 0) 62%);
+    transition: opacity .4s ease;
+  }
+
+  /* ───────── Huecos de foto + ilustración de respaldo ───────── */
+  .ph { position: relative; display: block; overflow: hidden; isolation: isolate; background: var(--ge-noche); }
+  .ph-respaldo {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(165deg, #154533 0%, #0B281E 55%, #05170F 100%);
+  }
+  .ph-respaldo::before {
+    content: ""; position: absolute; inset: -8%; pointer-events: none; filter: blur(1.5px);
+    background:
+      radial-gradient(circle at 14% 24%, rgba(246, 213, 138, .55) 0 1.6%, rgba(246, 213, 138, 0) 4.6%),
+      radial-gradient(circle at 84% 16%, rgba(250, 245, 235, .45) 0 1.2%, rgba(250, 245, 235, 0) 3.8%),
+      radial-gradient(circle at 74% 80%, rgba(246, 213, 138, .42) 0 2.4%, rgba(246, 213, 138, 0) 6.5%),
+      radial-gradient(circle at 24% 82%, rgba(217, 67, 75, .42) 0 2%, rgba(217, 67, 75, 0) 5.6%),
+      radial-gradient(circle at 50% 9%, rgba(246, 213, 138, .35) 0 .9%, rgba(246, 213, 138, 0) 3%),
+      radial-gradient(circle at 93% 54%, rgba(246, 213, 138, .3) 0 1.5%, rgba(246, 213, 138, 0) 4.6%),
+      radial-gradient(circle at 6% 58%, rgba(250, 245, 235, .3) 0 1%, rgba(250, 245, 235, 0) 3.4%),
+      radial-gradient(circle at 38% 60%, rgba(246, 213, 138, .16) 0 3%, rgba(246, 213, 138, 0) 8%);
+  }
+  .ph-respaldo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 42%, transparent 52%, rgba(0, 0, 0, .36) 100%); }
+  .ph-motivo {
+    position: relative; z-index: 1; width: 36%; max-width: 11rem; height: auto; aspect-ratio: 1; color: var(--ge-oro);
+    filter: drop-shadow(0 0 10px rgba(229, 184, 92, .5)) drop-shadow(0 0 2px rgba(229, 184, 92, .55));
+    transition: transform .9s var(--ge-curva);
+  }
+  .ph-img {
+    position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity .7s ease, transform .9s var(--ge-curva);
+  }
+  .ph-img.is-loaded { opacity: 1; }
+  .tono-terciopelo .ph-respaldo { background: radial-gradient(110% 80% at 50% 115%, rgba(229, 184, 92, .22), transparent 60%), linear-gradient(165deg, #AE2530 0%, #7E151D 55%, #4A0B10 100%); }
+  .tono-brasa .ph-respaldo { background: radial-gradient(70% 55% at 50% 105%, rgba(240, 170, 80, .55), transparent 70%), linear-gradient(170deg, #5B1B16 0%, #3A100C 60%, #220806 100%); }
+  .tono-sueno .ph-respaldo { background: radial-gradient(80% 60% at 72% 18%, rgba(229, 184, 92, .2), transparent 60%), linear-gradient(170deg, #0F2F3B 0%, #0C2A27 50%, #071812 100%); }
+  .tono-papel .ph-respaldo { background: radial-gradient(90% 70% at 50% 40%, #FFFBF1, #F3E7CF 70%, #E8D7B5 100%); }
+  .tono-papel .ph-respaldo::before { opacity: .5; }
+  .tono-papel .ph-respaldo::after { opacity: .25; }
+  .tono-papel .ph-motivo { color: var(--ge-terciopelo); filter: none; }
+  .bk-2 .ph-respaldo::before { transform: scaleX(-1); }
+  .bk-3 .ph-respaldo::before { transform: scaleY(-1); }
+  .bk-4 .ph-respaldo::before { transform: rotate(180deg); }
+  /* Modo maqueta (?fotos): muestra el nombre y la medida de cada hueco */
+  .ver-huecos .ph::after {
+    content: "[" attr(data-hueco) "] " attr(data-medida); position: absolute; left: .5rem; top: .5rem; z-index: 6;
+    padding: .3rem .5rem; border-radius: .3rem; background: rgba(158, 27, 36, .92); color: #fff; font: 600 11px/1.3 system-ui, sans-serif;
+  }
+
+  /* ───────── Pasaporte Mágico ───────── */
+  .pista { display: inline-flex; align-items: center; gap: .6rem; font-size: .95rem; font-weight: 600; color: var(--ge-oro); }
+  .pista svg { width: 1.3rem; height: 1.3rem; flex: none; }
+  .pasaporte { position: relative; max-width: 44rem; margin-inline: auto; }
+  .pasaporte-tapa {
+    position: relative; padding: .65rem; border-radius: 1.25rem;
+    background: radial-gradient(120% 90% at 25% 0%, #B8222C 0%, #9E1B24 38%, #741219 75%, #5A0D13 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 50px 90px -40px rgba(0, 0, 0, .85), 0 24px 40px -24px rgba(0, 0, 0, .6);
+  }
+  .pasaporte-tapa::before { content: ""; position: absolute; inset: .3rem; border-radius: 1rem; border: 1px solid rgba(229, 184, 92, .55); pointer-events: none; }
+  .pasaporte-tapa::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: var(--ge-grano); mix-blend-mode: overlay; opacity: .8; }
+  .pasaporte-hojas { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hoja {
+    position: relative; display: flex; flex-direction: column; padding: 1.5rem 1.35rem; color: var(--ge-noche);
+    background-color: #FBF6EA;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Cg fill='none' stroke='%23A9792A' stroke-opacity='.17' stroke-width='.5'%3E%3Cellipse rx='92' ry='30'/%3E%3Cellipse rx='92' ry='30' transform='rotate(15)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(30)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(45)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(60)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(75)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(90)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(105)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(120)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(135)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(150)'/%3E%3Cellipse rx='92' ry='30' transform='rotate(165)'/%3E%3Ccircle r='34'/%3E%3Ccircle r='62'/%3E%3C/g%3E%3C/svg%3E"), var(--ge-grano);
+    background-repeat: no-repeat, repeat; background-position: center, 0 0; background-size: 92% auto, 200px;
+  }
+  .hoja-datos { border-radius: .8rem .8rem .2rem .2rem; box-shadow: inset 0 -22px 26px -22px rgba(11, 40, 30, .35); }
+  .hoja-sellos { border-radius: .2rem .2rem .8rem .8rem; box-shadow: inset 0 22px 26px -22px rgba(11, 40, 30, .35); }
+  .hoja-sellos::before { content: ""; position: absolute; left: .75rem; right: .75rem; top: 0; border-top: 1px dashed rgba(158, 27, 36, .45); }
+  .pp-cabecera { display: flex; align-items: center; gap: .75rem; }
+  .pp-cabecera svg { width: 2.25rem; height: 2.25rem; flex: none; color: var(--ge-oro-tinta); }
+  .pp-titulo { font-family: var(--ge-serif); font-size: 1.35rem; font-weight: 600; line-height: 1; color: var(--ge-terciopelo); }
+  .pp-sub { margin-top: .3rem; font-size: .78rem; color: rgba(11, 40, 30, .6); }
+  .pp-retrato {
+    flex: none; display: grid; place-items: center; width: 5.25rem; height: 6.75rem; border-radius: .5rem;
+    border: 1.5px solid rgba(169, 121, 42, .55); background: linear-gradient(160deg, #F4EAD5, #E8D6B3); color: var(--ge-oro-tinta);
+  }
+  .pp-retrato svg { width: 64%; height: 64%; }
+  .pp-campos { display: grid; flex: 1; min-width: 0; gap: .55rem; }
+  .pp-campos dt { font-size: .72rem; font-weight: 500; color: rgba(11, 40, 30, .55); }
+  .pp-campos dd { font-size: .92rem; font-weight: 600; color: var(--ge-noche); font-variant-numeric: tabular-nums; }
+  .pp-input {
+    width: 100%; padding: .1rem 0 .25rem; border: 0; border-bottom: 1.5px dotted rgba(11, 40, 30, .35); background: transparent;
+    font-family: var(--ge-serif); font-style: italic; font-size: 1.05rem; font-weight: 500; color: var(--ge-terciopelo);
+  }
+  .pp-input::placeholder { color: rgba(11, 40, 30, .4); }
+  .pp-progreso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: auto; padding-top: 1.4rem; font-size: .8rem; color: rgba(11, 40, 30, .62); }
+  .pp-estrellas { display: flex; gap: .35rem; }
+  .pp-estrellas li {
+    width: 1.15rem; height: 1.15rem; background: rgba(11, 40, 30, .16); transition: background-color .4s ease, transform .4s var(--ge-curva);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+  .pp-estrellas li.is-on { background: var(--ge-oro-tinta); transform: scale(1.18); }
+  .pp-rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1rem; }
+  .hueco-sello { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; cursor: pointer; }
+  .hueco-vacio {
+    position: absolute; inset: 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+    padding: 0 13%; border-radius: 50%; border: 1.5px dashed rgba(11, 40, 30, .28); text-align: center;
+    transition: border-color .3s ease, background-color .3s ease, opacity .4s ease, transform .4s var(--ge-curva);
+  }
+  .hueco-num { font-size: .7rem; font-weight: 700; color: var(--ge-terciopelo); }
+  .hueco-nombre { font-family: var(--ge-serif); font-style: italic; font-size: .8rem; line-height: 1.15; color: rgba(11, 40, 30, .72); }
+  .hueco-sello.is-sellado { cursor: default; }
+  .hueco-sello.is-sellado .hueco-vacio { border-color: transparent; opacity: .16; }
+  .hueco-sello.invita .hueco-vacio { animation: invitar 2.4s ease-in-out infinite; }
+  @media (hover: hover) {
+    .hueco-sello:not(.is-sellado):hover .hueco-vacio { border-color: var(--ge-oro-tinta); background: radial-gradient(circle, rgba(229, 184, 92, .24), rgba(229, 184, 92, 0) 70%); transform: scale(1.03); }
+  }
+  .sello { position: absolute; inset: 2%; width: 96%; height: 96%; opacity: 0; pointer-events: none; transform: rotate(var(--giro, -6deg)) scale(1.6); }
+  .sello--rojo { color: var(--ge-terciopelo); mix-blend-mode: multiply; }
+  .sello--oro { color: #B0832F; }
+  .sello-texto { font: 700 8px/1 var(--ge-sans); letter-spacing: .02em; }
+  .hueco-sello.is-sellado .sello { animation: estampar .55s cubic-bezier(.2, .9, .3, 1.25) forwards; }
+  .pasaporte.golpe .pasaporte-tapa { animation: golpe .35s ease; }
+  .chispa {
+    position: absolute; z-index: 5; width: .7rem; height: .7rem; pointer-events: none; background: var(--ge-oro);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    animation: chispa .85s ease-out both;
+  }
+  .pp-reiniciar { margin-top: .9rem; align-self: flex-start; font-size: .82rem; font-weight: 600; color: var(--ge-terciopelo); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .pasaporte-fin {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem;
+    margin-top: 1.5rem; padding: 1.25rem 1.4rem; border-radius: 1rem;
+    background: rgba(229, 184, 92, .08); box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .45), 0 0 40px -12px rgba(229, 184, 92, .45);
+    animation: introSube .6s var(--ge-curva) both;
+  }
+
+  /* ───────── Postales de las salas ───────── */
+  .postal {
+    position: relative; display: flex; flex-direction: column; height: 100%; padding: .75rem; border-radius: .35rem;
+    background: var(--ge-papel-clara);
+    box-shadow: 0 1px 0 rgba(11, 40, 30, .05), 0 1px 2px rgba(11, 40, 30, .08), 0 22px 44px -26px rgba(11, 40, 30, .45);
+    transition: transform .5s var(--ge-curva), box-shadow .5s ease;
+  }
+  .postal .ph { border-radius: .2rem; }
+  .postal-pie { display: flex; flex: 1; align-items: flex-start; justify-content: space-between; gap: 1.25rem; padding: 1.3rem .5rem .55rem; }
+  .postal-sala { font-size: .82rem; font-weight: 700; color: var(--ge-terciopelo); }
+  .postal-titulo { margin-top: .3rem; font-family: var(--ge-serif); font-size: clamp(1.45rem, 1.2rem + .8vw, 1.85rem); font-weight: 500; line-height: 1.1; color: var(--ge-noche); text-wrap: balance; }
+  .postal-texto { max-width: 42ch; margin-top: .6rem; font-size: 1rem; line-height: 1.6; color: rgba(11, 40, 30, .74); text-wrap: pretty; }
+  .postal-franqueo { position: relative; flex: none; width: 6.1rem; height: 5rem; margin-top: .15rem; }
+  .sello-postal {
+    position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 3.6rem; height: 4.4rem;
+    border: 4px dotted var(--ge-papel-clara); background: var(--ge-terciopelo); color: var(--ge-papel);
+    font-family: var(--ge-serif); font-size: 1.9rem; font-weight: 500; line-height: 1;
+    box-shadow: inset 0 0 0 3px var(--ge-terciopelo), inset 0 0 0 4px rgba(250, 245, 235, .55); transform: rotate(3deg);
+  }
+  .sello-postal--noche { background: var(--ge-noche); color: var(--ge-oro); box-shadow: inset 0 0 0 3px var(--ge-noche), inset 0 0 0 4px rgba(229, 184, 92, .6); transform: rotate(-2deg); }
+  .matasellos { position: absolute; left: 0; top: 1.15rem; width: 4.6rem; height: 2.6rem; color: rgba(11, 40, 30, .48); transform: rotate(-10deg); }
+  @media (hover: hover) {
+    .postal:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 0 1px rgba(229, 184, 92, .6), 0 0 0 5px rgba(229, 184, 92, .12), 0 34px 60px -30px rgba(11, 40, 30, .55), 0 0 50px -12px rgba(229, 184, 92, .55);
+    }
+    .brillo:hover::after { opacity: 1; }
+    .postal:hover .ph-img, .postal:hover .ph-motivo { transform: scale(1.04); }
+  }
+
+  /* ───────── Personajes (medallones colgantes) ───────── */
+  .guirnalda-wrap { position: relative; margin-top: 3.5rem; }
+  .guirnalda-wrap::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 3Q80 30 160 3' fill='none' stroke='%23E5B85C' stroke-opacity='.55' stroke-width='1.2'/%3E%3Ccircle cx='80' cy='16.6' r='3.2' fill='%23F6D58A'/%3E%3Ccircle cx='38' cy='12.4' r='2.2' fill='%23D9434B'/%3E%3Ccircle cx='122' cy='12.4' r='2.2' fill='%23FAF5EB'/%3E%3C/svg%3E") repeat-x;
+  }
+  .guirnalda {
+    display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem;
+    padding: 0 1.25rem 1rem; scrollbar-width: none;
+  }
+  .guirnalda::-webkit-scrollbar { display: none; }
+  .personaje { flex: none; width: min(64vw, 15rem); scroll-snap-align: start; text-align: center; }
+  .colgante { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
+  .hilo { width: 1px; height: var(--hilo, 3rem); background: linear-gradient(rgba(229, 184, 92, .15), rgba(229, 184, 92, .8)); }
+  .casquillo { width: 1.1rem; height: .75rem; border-radius: .2rem .2rem .1rem .1rem; background: linear-gradient(90deg, #A9792A, #F6E3B4 45%, #C9973F); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+  .medallon {
+    width: 100%; max-width: 12rem; padding: .4rem; border-radius: 50%;
+    background: conic-gradient(from 210deg, #E5B85C, #F6E3B4 12%, #A9792A 30%, #E5B85C 48%, #F6E3B4 62%, #A9792A 80%, #E5B85C);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); transition: box-shadow .4s ease;
+  }
+  .medallon .ph { box-shadow: 0 0 0 3px var(--ge-noche); }
+  .medallon .ph-motivo { width: 42%; }
+  .personaje-nombre { margin-top: 1.2rem; font-family: var(--ge-serif); font-size: 1.6rem; font-weight: 500; line-height: 1.1; }
+  .personaje-rol { max-width: 15rem; margin: .4rem auto 0; font-size: .98rem; line-height: 1.5; color: rgba(250, 245, 235, .75); }
+  .pista-deslizar { margin-top: .5rem; padding-inline: 1.25rem; font-size: .85rem; color: rgba(250, 245, 235, .55); }
+  @media (min-width: 1024px) {
+    .guirnalda { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; max-width: 80rem; margin-inline: auto; padding: 0 3rem; overflow: visible; }
+    .personaje { width: auto; }
+  }
+  @media (hover: hover) {
+    .personaje:hover .colgante { animation: balanceo 1.6s ease-in-out; }
+    .personaje:hover .medallon { box-shadow: 0 0 0 1px rgba(229, 184, 92, .5), 0 0 46px -6px rgba(229, 184, 92, .65), 0 18px 40px -18px rgba(0, 0, 0, .7); }
+    .personaje:hover .ph-img, .personaje:hover .ph-motivo { transform: scale(1.05); }
+  }
+
+  /* ───────── Galería tipo polaroid ───────── */
+  .polaroid {
+    position: relative; display: block; width: 100%; padding: .5rem .5rem 0; border-radius: .2rem; text-align: left; cursor: zoom-in;
+    background: #FFFEFA; box-shadow: 0 1px 1px rgba(11, 40, 30, .08), 0 18px 34px -20px rgba(11, 40, 30, .5);
+    transform: rotate(var(--giro, 0deg)); transition: transform .45s var(--ge-curva), box-shadow .45s ease;
+  }
+  .polaroid::before {
+    content: ""; position: absolute; left: 50%; top: -.75rem; z-index: 4; width: 4.6rem; height: 1.5rem;
+    transform: translateX(-50%) rotate(calc(var(--giro, 0deg) * -1.6));
+    background: repeating-linear-gradient(45deg, rgba(229, 184, 92, .6) 0 6px, rgba(229, 184, 92, .42) 6px 12px);
+    box-shadow: 0 1px 2px rgba(11, 40, 30, .12);
+  }
+  .polaroid--roja::before { background: repeating-linear-gradient(45deg, rgba(158, 27, 36, .5) 0 6px, rgba(158, 27, 36, .34) 6px 12px); }
+  .polaroid-pie { display: block; padding: .8rem .2rem 1rem; font-family: var(--ge-serif); font-style: italic; font-size: clamp(.86rem, .78rem + .3vw, 1.02rem); line-height: 1.3; color: rgba(11, 40, 30, .82); }
+  .polaroid:focus-visible { transform: rotate(0); }
+  @media (min-width: 640px) { .polaroid { padding: .8rem .8rem 0; } .polaroid-pie { padding: 1rem .25rem 1.25rem; } }
+  @media (hover: hover) {
+    .polaroid:hover { transform: rotate(0) translateY(-6px) scale(1.02); box-shadow: 0 0 0 1px rgba(229, 184, 92, .55), 0 0 44px -10px rgba(229, 184, 92, .6), 0 30px 50px -26px rgba(11, 40, 30, .55); }
+  }
+
+  /* ───────── Calendario: las ventanas encendidas de la casa ───────── */
+  .fachada {
+    position: relative; display: flex; flex-direction: column; justify-content: center; padding: 2.4rem 1rem 1.5rem; border-radius: 1.25rem;
+    background: linear-gradient(180deg, #164634, #0F3326);
+    box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .2), 0 40px 80px -40px rgba(0, 0, 0, .7);
+  }
+  .fachada::before {
+    content: ""; position: absolute; left: 50%; top: -1.5rem; width: 9rem; height: 1.55rem; transform: translateX(-50%);
+    background: #164634; clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
+  .fachada::after {
+    content: ""; position: absolute; left: 50%; top: -1.05rem; width: .7rem; height: .7rem; transform: translateX(-50%); background: var(--ge-oro);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  }
+  .fachada-titulo { text-align: center; font-family: var(--ge-serif); font-size: clamp(1.3rem, 1.1rem + .7vw, 1.65rem); font-weight: 500; }
+  .cal-semana, .cal-rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .45rem; width: 100%; max-width: 30rem; margin-inline: auto; }
+  .cal-semana { margin-top: 1.25rem; text-align: center; font-size: .75rem; font-weight: 600; color: rgba(250, 245, 235, .55); }
+  .cal-rejilla { margin-top: .6rem; }
+  .ventana {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    width: 100%; aspect-ratio: 4 / 5; padding-bottom: 14%; border-radius: 999px 999px .35rem .35rem;
+    background: #0A2A1F; color: rgba(250, 245, 235, .34); font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 0 0 1px rgba(250, 245, 235, .06), inset 0 -6px 0 rgba(0, 0, 0, .12);
+  }
+  .ventana-num { font-size: clamp(.85rem, .7rem + .55vw, 1.12rem); font-weight: 700; line-height: 1; }
+  .ventana-mes { margin-bottom: .12rem; font-size: .58rem; font-weight: 700; line-height: 1; letter-spacing: .02em; opacity: .85; }
+  .ventana--tarde {
+    color: var(--ge-noche);
+    background: radial-gradient(120% 90% at 50% 30%, #FFF1C6 0%, #F4CF7B 40%, #E5B85C 65%, #C08A37 100%);
+    box-shadow: 0 0 22px -4px rgba(229, 184, 92, .6), inset 0 0 0 1px rgba(255, 255, 255, .35), inset 0 -6px 0 rgba(120, 70, 20, .18);
+  }
+  .ventana--manana {
+    color: var(--ge-terciopelo);
+    background: radial-gradient(120% 90% at 50% 30%, #FFFFFF 0%, #FFF6DE 45%, #F5DFA9 100%);
+    box-shadow: 0 0 22px -6px rgba(255, 246, 222, .6), inset 0 0 0 2px var(--ge-terciopelo);
+  }
+  .ventana-sol { position: absolute; top: 15%; width: 40%; height: auto; aspect-ratio: 1; color: var(--ge-terciopelo); }
+  .ventana--cerrada { color: rgba(250, 245, 235, .5); background: repeating-linear-gradient(180deg, #1D4B3A 0 3px, #12382B 3px 6px); }
+  .ventana--cerrada::after {
+    content: ""; position: absolute; left: 30%; right: 30%; top: 20%; aspect-ratio: 1;
+    background: linear-gradient(45deg, transparent 44%, rgba(250, 245, 235, .55) 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, rgba(250, 245, 235, .55) 44% 56%, transparent 56%);
+  }
+  .ventana--fuera { opacity: .4; }
+  .ventana.es-pasado { opacity: .38; filter: saturate(.4); box-shadow: none; }
+  .ventana.es-hoy::before {
+    content: ""; position: absolute; top: 16%; width: 6px; height: 6px; border-radius: 50%; background: var(--ge-oro);
+    box-shadow: 0 0 0 3px rgba(229, 184, 92, .2), 0 0 10px rgba(229, 184, 92, .9);
+  }
+  .ventana--tarde.es-hoy::before { background: var(--ge-terciopelo); box-shadow: none; }
+  button.ventana { cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+  button.ventana[aria-pressed="true"] { outline: 2px solid var(--ge-papel); outline-offset: 3px; }
+  @media (hover: hover) { button.ventana:hover { transform: translateY(-2px); box-shadow: 0 0 30px -2px rgba(229, 184, 92, .85), inset 0 0 0 1px rgba(255, 255, 255, .5); } }
+  @media (min-width: 640px) { .fachada { padding: 2.75rem 2rem 2rem; } .cal-semana, .cal-rejilla { gap: .7rem; } }
+  .cal-leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.25rem; margin-top: 1.5rem; font-size: .82rem; color: rgba(250, 245, 235, .75); }
+  .cal-leyenda li { display: inline-flex; align-items: center; gap: .45rem; }
+  .mini-ventana { display: inline-block; flex: none; width: .9rem; height: 1.15rem; border-radius: 999px 999px .15rem .15rem; }
+  .mini-tarde { background: radial-gradient(circle at 50% 30%, #FFF1C6, #E5B85C); }
+  .mini-manana { background: #FFF6DE; box-shadow: inset 0 0 0 2px var(--ge-terciopelo); }
+  .mini-cerrado { background: repeating-linear-gradient(180deg, #2A5A47 0 2px, #12382B 2px 4px); }
+  .mini-hoy { width: .45rem; height: .45rem; border-radius: 50%; background: var(--ge-oro); box-shadow: 0 0 8px rgba(229, 184, 92, .9); }
+
+  .panel-dia { padding: 1.6rem; border-radius: 1.25rem; background: var(--ge-papel); background-image: var(--ge-grano); color: var(--ge-noche); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+  .panel-dia-etiqueta { font-size: .82rem; font-weight: 600; color: var(--ge-terciopelo); }
+  .panel-dia-fecha { margin-top: .35rem; font-family: var(--ge-serif); font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 500; line-height: 1.1; }
+  .panel-dia-estado { display: flex; align-items: center; gap: .55rem; margin-top: .9rem; font-weight: 700; }
+  .panel-dia-estado .punto { flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: var(--ge-oro); box-shadow: 0 0 0 3px rgba(229, 184, 92, .25); }
+  .panel-dia-estado.is-manana .punto { background: var(--ge-terciopelo); box-shadow: 0 0 0 3px rgba(158, 27, 36, .18); }
+  .panel-dia-detalle { margin-top: .45rem; font-size: .95rem; line-height: 1.55; color: rgba(11, 40, 30, .72); }
+
+  .horarios-tarjeta { border-radius: 1.25rem; box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .25); }
+  .horario-fila { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1.25rem; padding: 1.25rem 1.4rem; }
+  .horario-fila + .horario-fila { border-top: 1px solid rgba(229, 184, 92, .18); }
+  .horario-etiqueta { font-size: .9rem; font-weight: 700; color: var(--ge-oro); }
+  .horario-nota { max-width: 26ch; margin-top: .2rem; font-size: .88rem; line-height: 1.5; color: rgba(250, 245, 235, .7); }
+  .horario-horas { font-family: var(--ge-serif); font-size: clamp(1.75rem, 1.5rem + .8vw, 2.15rem); font-weight: 500; letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+
+  .dias-lista { display: grid; gap: 1.25rem; padding: 1.4rem; border-radius: 1.25rem; box-shadow: inset 0 0 0 1px rgba(250, 245, 235, .1); }
+  .dias-lista dt { font-family: var(--ge-serif); font-size: 1.2rem; font-weight: 500; }
+  .dias-grupo { margin-top: .65rem; font-size: .85rem; font-weight: 600; color: rgba(250, 245, 235, .7); }
+  .dias-excepto { color: rgba(250, 245, 235, .65); }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .5rem; }
+  .chips li {
+    padding: .3rem .75rem; border-radius: 999px; font-size: .92rem; font-weight: 600; font-variant-numeric: tabular-nums;
+    background: rgba(229, 184, 92, .14); color: var(--ge-oro-claro); box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .3);
+  }
+
+  /* ───────── Entradas ───────── */
+  .ticket-sombra { filter: drop-shadow(0 1px 1px rgba(11, 40, 30, .1)) drop-shadow(0 16px 22px rgba(11, 40, 30, .16)); transition: filter .4s ease, transform .4s var(--ge-curva); }
+  .ticket {
+    --talon: 7.25rem; --muesca: .8rem;
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--talon); min-height: 8.25rem;
+    border-radius: .9rem; background: var(--ge-papel-clara); color: var(--ge-noche);
+    -webkit-mask:
+      radial-gradient(circle var(--muesca) at calc(100% - var(--talon)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--muesca) at calc(100% - var(--talon)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+            mask:
+      radial-gradient(circle var(--muesca) at calc(100% - var(--talon)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--muesca) at calc(100% - var(--talon)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .ticket-cuerpo { padding: 1.35rem 1.4rem; }
+  .ticket-talon { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem .6rem; border-left: 2px dashed rgba(11, 40, 30, .2); text-align: center; }
+  .ticket-titulo { font-family: var(--ge-serif); font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
+  .ticket-detalle { margin-top: .45rem; font-size: .97rem; line-height: 1.5; color: rgba(11, 40, 30, .72); }
+  .ticket-precio { font-family: var(--ge-serif); font-size: 2.6rem; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: var(--ge-terciopelo); white-space: nowrap; }
+  .ticket-unidad { margin-top: .4rem; font-size: .8rem; font-weight: 600; color: rgba(11, 40, 30, .6); }
+  .ticket--bono { background: var(--ge-noche); color: var(--ge-papel); }
+  .ticket--bono::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(229, 184, 92, .55); border-radius: .65rem; pointer-events: none; }
+  .ticket--bono .ticket-detalle { color: rgba(250, 245, 235, .78); }
+  .ticket--bono .ticket-detalle strong { color: var(--ge-oro); font-weight: 700; }
+  .ticket--bono .ticket-talon { border-left-color: rgba(229, 184, 92, .45); }
+  .ticket--bono .ticket-precio { color: var(--ge-oro); }
+  .ticket--bono .ticket-unidad { color: rgba(250, 245, 235, .7); }
+  .ticket-insignia {
+    display: inline-flex; align-items: center; gap: .35rem; margin-bottom: .6rem; padding: .25rem .65rem; border-radius: 999px;
+    background: linear-gradient(100deg, #C9973F, #F6E3B4 45%, #E5B85C); color: var(--ge-noche); font-size: .75rem; font-weight: 700;
+  }
+  .ticket-insignia svg { width: .8rem; height: .8rem; }
+  @media (max-width: 479px) { .ticket { --talon: 6rem; } .ticket-precio { font-size: 2.15rem; } .ticket-cuerpo { padding: 1.2rem 1.1rem; } }
+  @media (hover: hover) {
+    .ticket-sombra:hover { transform: translateY(-3px); filter: drop-shadow(0 0 1px rgba(229, 184, 92, .9)) drop-shadow(0 0 22px rgba(229, 184, 92, .45)) drop-shadow(0 20px 26px rgba(11, 40, 30, .2)); }
+  }
+  .info-familias { padding: 1.75rem; border-radius: 1.25rem; background: rgba(255, 253, 247, .7); box-shadow: inset 0 0 0 1px rgba(11, 40, 30, .1); }
+  @media (min-width: 640px) { .info-familias { padding: 2.25rem; } }
+  .info-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 1rem; }
+  .info-icono { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgba(158, 27, 36, .09); color: var(--ge-terciopelo); }
+  .info-icono svg { width: 1.3rem; height: 1.3rem; }
+  .info-titulo { font-weight: 700; color: var(--ge-noche); }
+  .info-texto { margin-top: .25rem; line-height: 1.6; color: rgba(11, 40, 30, .76); }
+  .info-lista { display: grid; gap: .35rem; margin-top: .35rem; }
+  .info-lista li { position: relative; padding-left: 1.1rem; line-height: 1.55; color: rgba(11, 40, 30, .76); }
+  .info-lista li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4rem; height: .4rem; border-radius: 50%; background: var(--ge-oro-tinta); }
+
+  /* ───────── Ubicación y pie ───────── */
+  .ubicacion-tarjeta {
+    display: grid; align-items: end; gap: 2rem; overflow: hidden; padding: 2rem 1.5rem 0; border-radius: 1.5rem;
+    background: linear-gradient(160deg, #164634, #0E3125); box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .2), 0 40px 80px -40px rgba(0, 0, 0, .7);
+  }
+  .ubicacion-direccion { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; font-size: 1.15rem; font-weight: 600; color: var(--ge-oro-claro); }
+  .ubicacion-direccion svg { width: 1.35rem; height: 1.35rem; flex: none; color: var(--ge-oro); }
+  .ubicacion-arte { width: 100%; max-width: 21rem; margin-inline: auto; }
+  .ubicacion-arte svg {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+  @media (min-width: 768px) {
+    .ubicacion-tarjeta { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); padding: 3rem 2rem 0 3rem; }
+    .ubicacion-texto { padding-bottom: 3rem; align-self: center; }
+  }
+  .pie { background: var(--ge-noche-honda); box-shadow: inset 0 1px 0 rgba(229, 184, 92, .15); }
+  .pie-titulo { font-size: .85rem; font-weight: 700; color: var(--ge-oro); }
+  .pie a:hover { color: var(--ge-papel); }
+
+  /* ───────── Controles flotantes ───────── */
+  .nieve { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; transition: opacity .9s ease; }
+  .nieve.is-apagada { opacity: 0; }
+  .btn-nieve {
+    position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 55;
+    display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; cursor: pointer;
+    color: var(--ge-oro); background: rgba(4, 19, 13, .72);
+    box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .5), 0 10px 24px -10px rgba(0, 0, 0, .6);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transition: bottom .4s var(--ge-curva), color .3s ease, box-shadow .3s ease;
+  }
+  .btn-nieve svg { width: 1.3rem; height: 1.3rem; }
+  .btn-nieve::after { content: ""; position: absolute; width: 1.6rem; height: 1.5px; background: currentColor; transform: rotate(-45deg) scaleX(0); transition: transform .3s ease; }
+  .btn-nieve.is-apagada { color: rgba(250, 245, 235, .6); }
+  .btn-nieve.is-apagada::after { transform: rotate(-45deg) scaleX(1); }
+  @media (hover: hover) { .btn-nieve:hover { box-shadow: inset 0 0 0 1px var(--ge-oro), 0 0 26px -4px rgba(229, 184, 92, .6); } }
+  @media (max-width: 1023px) { .con-barra .btn-nieve { bottom: calc(5.4rem + env(safe-area-inset-bottom)); } }
+  .barra-movil {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+    background: rgba(4, 19, 13, .92); box-shadow: 0 -1px 0 rgba(229, 184, 92, .22);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    transform: translateY(110%); transition: transform .45s var(--ge-curva);
+  }
+  .barra-movil.is-visible { transform: none; }
+
+  /* ───────── Visor de fotos (lightbox) ───────── */
+  .visor { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 4.5rem 1rem 6rem; }
+  .visor-fondo { position: absolute; inset: 0; background: rgba(3, 14, 9, .94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .visor-figura { position: relative; width: min(100%, 64rem); animation: introSube .35s var(--ge-curva) both; }
+  .visor-media { display: grid; place-items: center; }
+  .visor-media img { width: auto; max-width: 100%; max-height: 74vh; border-radius: .25rem; box-shadow: 0 0 0 .5rem #FFFEFA, 0 30px 80px -20px rgba(0, 0, 0, .8); }
+  .visor-media .ph { width: min(100%, 56rem); aspect-ratio: 4 / 3; max-height: 70vh; border-radius: .25rem; box-shadow: 0 0 0 .5rem #FFFEFA, 0 30px 80px -20px rgba(0, 0, 0, .8); }
+  .visor-media .ph-motivo { width: 26%; }
+  .visor-pie { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 1.4rem; color: var(--ge-papel); font-family: var(--ge-serif); font-style: italic; font-size: 1.15rem; }
+  .visor-contador { flex: none; font-family: var(--ge-sans); font-style: normal; font-size: .85rem; font-weight: 600; color: var(--ge-oro); font-variant-numeric: tabular-nums; }
+  .visor-btn {
+    position: absolute; z-index: 2; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; cursor: pointer;
+    color: var(--ge-papel); background: rgba(11, 40, 30, .65); box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .5); transition: box-shadow .3s ease, background-color .3s ease;
+  }
+  .visor-btn:hover { background: rgba(229, 184, 92, .16); box-shadow: inset 0 0 0 1px var(--ge-oro); }
+  .visor-btn svg { width: 1.35rem; height: 1.35rem; }
+  .visor-cerrar { top: 1rem; right: 1rem; }
+  .visor-ant { left: 1rem; top: 50%; transform: translateY(-50%); }
+  .visor-sig { right: 1rem; top: 50%; transform: translateY(-50%); }
+  @media (max-width: 767px) {
+    .visor-ant, .visor-sig { top: auto; bottom: 1.25rem; transform: none; }
+    .visor-ant { left: calc(50% - 3.75rem); }
+    .visor-sig { right: calc(50% - 3.75rem); }
+  }
+}
+
+/* Pasaporte en dos páginas a partir de tablet */
+@media (min-width: 640px) {
+  @layer components {
+    .pasaporte-hojas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hoja { min-height: 24rem; padding: 1.6rem 1.5rem; }
+    .hoja-datos { border-radius: .8rem .2rem .2rem .8rem; box-shadow: inset -26px 0 30px -26px rgba(11, 40, 30, .4); }
+    .hoja-sellos { border-radius: .2rem .8rem .8rem .2rem; box-shadow: inset 26px 0 30px -26px rgba(11, 40, 30, .4); }
+    .hoja-sellos::before { left: 0; right: auto; top: .75rem; bottom: .75rem; border-top: 0; border-left: 1px dashed rgba(158, 27, 36, .45); }
+  }
+}
+/* Hero a pantalla completa en escritorio: texto a la izquierda, casa a la derecha */
+@media (min-width: 1024px) {
+  @layer components {
+    .hero { align-items: center; padding-top: calc(var(--ge-nav) + 2rem); padding-bottom: 5rem; }
+    .hero-velo {
+      background:
+        linear-gradient(180deg, rgba(4, 19, 13, .65) 0%, rgba(4, 19, 13, 0) 20%),
+        linear-gradient(0deg, var(--ge-noche) 0%, rgba(11, 40, 30, 0) 26%),
+        linear-gradient(90deg, rgba(4, 19, 13, .93) 0%, rgba(4, 19, 13, .8) 30%, rgba(4, 19, 13, .28) 55%, rgba(4, 19, 13, 0) 70%);
+    }
+  }
+}
+@media (min-width: 640px) {
+  @layer components { .hero-marco { inset: calc(var(--ge-nav) + .5rem) 1rem 1rem; border-radius: 1.4rem; } }
+}
+/* Móvil y tablet en vertical: la casa ilustrada se coloca bajo el texto */
+@media (max-width: 1023px) and (orientation: portrait) {
+  @layer components {
+    .hero { padding-bottom: calc(80vw + 1.5rem); }
+    .hero-arte .h-luna { display: none; }
+  }
+}
+@media (max-width: 639px) {
+  @layer components {
+    .hero-insignia { align-items: flex-start; border-radius: .9rem; padding: .5rem .8rem; font-size: .8rem; line-height: 1.35; text-wrap: balance; }
+    .hero-insignia svg { margin-top: .1rem; }
+  }
+}
+
+/* ───────── Animaciones ───────── */
+@keyframes introSube { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes introLuz {
+  0%   { opacity: 0; filter: blur(8px); text-shadow: 0 0 0 rgba(229, 184, 92, 0); }
+  55%  { opacity: 1; filter: blur(0); text-shadow: 0 0 48px rgba(229, 184, 92, .7); }
+  100% { opacity: 1; filter: none; text-shadow: 0 0 28px rgba(229, 184, 92, .28); }
+}
+@keyframes marco { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
+@keyframes encenderLuz { 0% { opacity: 0; } 30% { opacity: .65; } 45% { opacity: .2; } 100% { opacity: 1; } }
+@keyframes titilar { 0%, 100% { opacity: .9; } 50% { opacity: .2; } }
+@keyframes latido {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .45), inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 26px -14px rgba(158, 27, 36, .95), 0 0 0 0 rgba(229, 184, 92, 0); }
+  50%      { box-shadow: inset 0 0 0 1px rgba(229, 184, 92, .75), inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 26px -14px rgba(158, 27, 36, .95), 0 0 34px 2px rgba(229, 184, 92, .38); }
+}
+@keyframes estampar {
+  0%   { opacity: 0; transform: rotate(var(--giro)) scale(1.7); }
+  55%  { opacity: 1; transform: rotate(var(--giro)) scale(.93); }
+  78%  { transform: rotate(var(--giro)) scale(1.03); }
+  100% { opacity: .95; transform: rotate(var(--giro)) scale(1); }
+}
+@keyframes golpe { 30% { transform: translateY(3px) scale(.996); } 100% { transform: none; } }
+@keyframes chispa {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(.4); }
+  to   { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(90deg); }
+}
+@keyframes invitar { 0%, 100% { box-shadow: 0 0 0 0 rgba(229, 184, 92, 0); } 50% { box-shadow: 0 0 0 7px rgba(229, 184, 92, .25); } }
+@keyframes balanceo { 0% { transform: rotate(0); } 25% { transform: rotate(2.6deg); } 55% { transform: rotate(-1.8deg); } 80% { transform: rotate(.8deg); } 100% { transform: rotate(0); } }
+
+/* Movimiento reducido: sin animaciones decorativas */
+@media (prefers-reduced-motion: reduce) {
+  .js .intro, .js .intro-luz, .js .hero-marco, .btn-latido, .hero-arte .h-luz, .hero-arte .h-titila, .hueco-sello.invita .hueco-vacio { animation: none !important; }
+  .js .revelar { opacity: 1; transform: none; transition: none; }
+  .hueco-sello.is-sellado .sello { animation: none; opacity: .95; transform: rotate(var(--giro)); }
+  .pasaporte.golpe .pasaporte-tapa, .personaje:hover .colgante { animation: none; }
+}
+</style>
+
+<!-- Datos estructurados del evento para buscadores. REVISAR al publicar: URL de la web y de la taquilla. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Gabonetako Etxea · La Casa de la Navidad de Irun",
+  "description": "Recorrido teatralizado y bilingüe (euskera y castellano) por las salas secretas de la Navidad en el Palacio Ikust Alaia.",
+  "startDate": "2026-12-05T16:30:00+01:00",
+  "endDate": "2027-01-03T19:30:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "inLanguage": ["es", "eu"],
+  "location": {
+    "@type": "Place",
+    "name": "Palacio Ikust Alaia",
+    "address": { "@type": "PostalAddress", "streetAddress": "Calle Mayor / Kale Nagusia", "addressLocality": "Irun", "addressRegion": "Gipuzkoa", "addressCountry": "ES" }
+  },
+  "organizer": { "@type": "Organization", "name": "Ayuntamiento de Irun", "url": "https://www.irun.org" },
+  "offers": [
+    { "@type": "Offer", "name": "Entrada individual", "price": "3", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Bono grupal / familiar (5 entradas)", "price": "12", "priceCurrency": "EUR" }
+  ]
+}
+</script>
+</head>
+
+<body>
+<!-- ═══════════ Biblioteca de iconos e ilustraciones (SVG) ═══════════ -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <!-- Tinta roja de sello -->
+    <filter id="tinta" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="aspero"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="12" result="manchas"/>
+      <feColorMatrix in="manchas" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4.5 0 0 0 -1.25" result="mascara"/>
+      <feComposite in="aspero" in2="mascara" operator="in"/>
+    </filter>
+    <!-- Tinta dorada con brillo de pan de oro -->
+    <filter id="tinta-oro" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="aspero"/>
+      <feGaussianBlur in="aspero" stdDeviation="1.1" result="relieve"/>
+      <feSpecularLighting in="relieve" surfaceScale="2.6" specularConstant="1.05" specularExponent="16" lighting-color="#FFF4D2" result="luz">
+        <fePointLight x="20" y="0" z="70"/>
+      </feSpecularLighting>
+      <feComposite in="luz" in2="aspero" operator="in" result="luz-dentro"/>
+      <feComposite in="aspero" in2="luz-dentro" operator="arithmetic" k1="0" k2="1" k3=".75" k4="0"/>
+    </filter>
+  </defs>
+
+  <!-- Iconos de interfaz (24 × 24) -->
+  <symbol id="i-logo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 14.5 16 5.5l11 9V27H5z"/><path d="M13 27v-6a3 3 0 0 1 6 0v6"/></g><path fill="currentColor" d="m16 9.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/></symbol>
+  <symbol id="i-destello" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.7 5.4 3 7.6 10 10-7 2.4-9.3 4.6-10 10-.7-5.4-3-7.6-10-10 7-2.4 9.3-4.6 10-10z"/></symbol>
+  <symbol id="i-estrella" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+  <symbol id="i-copo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7"/><path d="M9.88 2.88 12 5l2.12-2.12M9.88 21.12 12 19l2.12 2.12M20.96 9.28l-2.9-.78.78-2.9M18.84 18.4l-.78-2.9 2.9-.78M3.04 14.72l2.9.78-.78 2.9M5.16 5.6l.78 2.9-2.9.78"/></g></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+  <symbol id="i-entrada" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5V14a2 2 0 0 0 0-4z"/><path d="M14.5 6.5v11" stroke-dasharray="1.6 2.2"/></g></symbol>
+  <symbol id="i-grupo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.6 14.2c2.6-.3 4.4 1.3 4.9 4.3"/></g></symbol>
+  <symbol id="i-puerta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V9a6 6 0 0 1 12 0v12M3.5 21h17"/><path d="M12 3v18"/></g><circle cx="10.4" cy="14" r=".9" fill="currentColor"/><circle cx="13.6" cy="14" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></g></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="i-sello" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5l-.8 6.5h-3.4z"/><path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3H5z"/><path d="M4.5 20h15"/></g></symbol>
+
+  <!-- Motivos de las salas (120 × 120) -->
+  <symbol id="m-engranajes" viewBox="0 0 120 120"><g fill="none" stroke="currentColor"><circle cx="46" cy="72" r="27" stroke-width="8" stroke-dasharray="7 7.14"/><circle cx="46" cy="72" r="21" stroke-width="5"/><circle cx="46" cy="72" r="6" stroke-width="3"/><path stroke-width="3" d="M46 53.5v11M46 79.5v11M27.5 72h11M53.5 72h11"/><circle cx="83" cy="35" r="17" stroke-width="7" stroke-dasharray="6.5 6.85"/><circle cx="83" cy="35" r="12" stroke-width="4"/><circle cx="83" cy="35" r="3.6" stroke-width="2.5"/><path stroke-width="2.5" d="m75.9 27.9 3.6 3.6M90.1 42.1l-3.6-3.6M90.1 27.9l-3.6 3.6M75.9 42.1l3.6-3.6"/></g><path fill="currentColor" d="M98 76c.4 3.4 1.9 4.8 6 6-4.1 1.2-5.6 2.6-6 6-.4-3.4-1.9-4.8-6-6 4.1-1.2 5.6-2.6 6-6z"/></symbol>
+  <symbol id="m-baserri" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 62 60 30l50 30"/><path d="M20 55.6V98h80V54"/><path d="M47 98V82a13 13 0 0 1 26 0v16"/><path d="M30 66h11v11H30zM79 66h11v11H79zM56 45h8v9h-8z"/><path d="M83 44.5V31h8v18"/><path d="M87 25c-5-3 3-6-1-10-3.5-3.5 3.5-6 0-9.5" stroke-width="2"/><path d="M6 98h108"/></g><path fill="currentColor" opacity=".9" d="M32.5 68.5h6v6h-6zM81.5 68.5h6v6h-6z"/><path fill="currentColor" d="M22 18c.3 2.4 1.3 3.4 4.2 4.2-2.9.8-3.9 1.8-4.2 4.2-.3-2.4-1.3-3.4-4.2-4.2 2.9-.8 3.9-1.8 4.2-4.2zM104 12c.25 2 1.1 2.85 3.5 3.5-2.4.65-3.25 1.5-3.5 3.5-.25-2-1.1-2.85-3.5-3.5 2.4-.65 3.25-1.5 3.5-3.5z"/></symbol>
+  <symbol id="m-tiendas" viewBox="0 0 120 120"><path fill="currentColor" d="M60 6c1 9 3 12.5 9.5 14-6.5 1.6-8.5 5.5-9.5 20-1-14.5-3-18.4-9.5-20C57 18.5 59 15 60 6z"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 100c14-7 30-8 46-3s34 4 62-2"/><path d="M48 98 74 58l26 40"/><path d="M74 58v-7l8 3-8 3"/><path d="M8 98 26 74l18 24"/><path d="M22 98l4-9 4 9"/></g><path fill="currentColor" opacity=".85" d="M68 98 74 84l6 14z"/><g fill="currentColor"><circle cx="22" cy="34" r="1.8"/><circle cx="98" cy="26" r="2.2"/><circle cx="104" cy="48" r="1.5"/><circle cx="14" cy="56" r="1.4"/></g></symbol>
+  <symbol id="m-luna" viewBox="0 0 120 120"><path fill="currentColor" d="M52.37 24.05A30 30 0 1 0 82.3 63.95 25 25 0 1 1 52.37 24.05z"/><path fill="currentColor" d="M92 16c.5 4.6 2.4 6.5 7.5 7.5-5.1 1-7 2.9-7.5 7.5-.5-4.6-2.4-6.5-7.5-7.5 5.1-1 7-2.9 7.5-7.5zM104 44c.3 2.6 1.4 3.7 4.2 4.2-2.8.5-3.9 1.6-4.2 4.2-.3-2.6-1.4-3.7-4.2-4.2 2.8-.5 3.9-1.6 4.2-4.2z"/><circle cx="24" cy="22" r="1.6" fill="currentColor"/><circle cx="16" cy="88" r="1.4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M68 106h36a8 8 0 0 0 0-16 11 11 0 0 0-20-4 8.5 8.5 0 0 0-14 6 7.2 7.2 0 0 0-2 14z"/></symbol>
+
+  <!-- Motivos de los personajes -->
+  <symbol id="c-llave" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="32" r="17"/><path d="M60 49v57"/><path d="M53 57h14M54.5 63h11"/><path d="M60 84h13v7h-6v4h6v8H60"/></g><path fill="currentColor" d="m60 23.5 2.6 5.3 5.8.8-4.2 4 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4 5.8-.8z"/></symbol>
+  <symbol id="c-sombrero" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M40 86V44c0-3.3 2.7-6 6-6h28c3.3 0 6 2.7 6 6v42"/><ellipse cx="60" cy="88" rx="34" ry="7.5"/></g><path fill="currentColor" d="M40 70h40v9H40z"/><path fill="currentColor" d="M90 22c.6 5 2.6 7 8 8-5.4 1-7.4 3-8 8-.6-5-2.6-7-8-8 5.4-1 7.4-3 8-8zM101 46c.3 2.4 1.3 3.4 4 4-2.7.6-3.7 1.6-4 4-.3-2.4-1.3-3.4-4-4 2.7-.6 3.7-1.6 4-4z"/><circle cx="28" cy="30" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="c-calcetin" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M50 22v-6a3.5 3.5 0 0 1 7 0v6"/><rect x="42" y="22" width="38" height="14" rx="3"/><path d="M47 36v36c0 8-5 11-11 14l-8 4c-8 4-5 16 4 14l29-9c10-3 15-10 15-20V36"/></g><path fill="currentColor" d="m63 50 2.3 4.7 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/></symbol>
+  <symbol id="c-estrella" viewBox="0 0 120 120"><path fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" d="m60 28 7.64 19.48 20.89 1.25-16.17 13.29 5.27 20.25L60 71l-17.63 11.27 5.27-20.25-16.17-13.29 20.89-1.25z"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M60 12v8M97 34l-6 4M23 34l6 4M92 94l-5-5M28 94l5-5"/></g><circle cx="60" cy="57" r="4" fill="currentColor"/></symbol>
+
+  <!-- Motivos de la galería -->
+  <symbol id="g-arbol" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M60 18 80 46H70l18 26H76l20 28H24l20-28H32l18-26H40z"/><path d="M54 100v10h12v-10"/><path d="M46 58c8 4 20 4 28-1M40 84c12 5 28 5 40-1" stroke-dasharray="2 5"/></g><path fill="currentColor" d="m60 4 2.4 4.9 5.4.7-3.9 3.7.9 5.3L60 16l-4.8 2.6.9-5.3-3.9-3.7 5.4-.7z"/><g fill="currentColor"><circle cx="52" cy="66" r="2.6"/><circle cx="70" cy="70" r="2.6"/><circle cx="46" cy="92" r="2.6"/><circle cx="74" cy="94" r="2.6"/><circle cx="61" cy="82" r="2.6"/></g></symbol>
+  <symbol id="g-regalo" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="26" y="54" width="68" height="50" rx="3"/><rect x="21" y="41" width="78" height="14" rx="3"/><path d="M60 41v63"/><path d="M60 41c-6-12-22-16-24-7-2 7 12 9 24 7zM60 41c6-12 22-16 24-7 2 7-12 9-24 7z"/></g></symbol>
+  <symbol id="g-vela" viewBox="0 0 120 120"><circle cx="60" cy="36" r="20" fill="currentColor" opacity=".14"/><path fill="currentColor" d="M60 20c7 9 8.5 15 3.5 21.5a5 5 0 0 1-7 0C51.5 35 53 29 60 20z"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 43v6"/><path d="M48 104V52a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v52"/><path d="M48 60c4 0 4 9 8 9s3-9 8-9"/><path d="M34 104h52"/><path d="M40 110h40"/></g></symbol>
+  <symbol id="g-carta" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="38" width="84" height="56" rx="4"/><path d="m20 41 40 31 40-31"/><path d="m20 92 28-22M100 92 72 70"/></g><circle cx="60" cy="72" r="9" fill="currentColor"/><path fill="currentColor" d="M60 14c.6 5 2.6 7 8 8-5.4 1-7.4 3-8 8-.6-5-2.6-7-8-8 5.4-1 7.4-3 8-8z"/></symbol>
+  <symbol id="g-sello" viewBox="0 0 120 120"><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="38" stroke-width="3.2"/><circle cx="60" cy="60" r="29" stroke-width="1.6" stroke-dasharray="3 4"/></g><path fill="currentColor" d="m60 44 4.4 9.1 10 1.3-7.3 6.9 1.8 9.9-8.9-4.8-8.9 4.8 1.8-9.9-7.3-6.9 10-1.3z"/></symbol>
+
+  <!-- Matasellos de las postales -->
+  <symbol id="d-matasellos" viewBox="0 0 92 52"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="66" cy="26" r="20"/><circle cx="66" cy="26" r="15" stroke-width="1"/><path d="M2 14q8-5 16 0t16 0 16 0M2 26q8-5 16 0t16 0 16 0M2 38q8-5 16 0t16 0 16 0"/></g><text x="66" y="25" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" font-family="Plus Jakarta Sans, system-ui, sans-serif">IRUN</text><text x="66" y="33.5" text-anchor="middle" font-size="5.6" font-weight="600" fill="currentColor" font-family="Plus Jakarta Sans, system-ui, sans-serif">XII 2026</text></symbol>
+</svg>
+
+<a href="#contenido" class="salto" data-i18n="salto">Saltar al contenido</a>
+
+<!-- Nieve: lienzo a pantalla completa que no intercepta clics -->
+<canvas id="nieve" class="nieve" aria-hidden="true"></canvas>
+
+<!-- ═══════════ A · NAVEGACIÓN ═══════════ -->
+<header id="cabecera" class="cabecera fixed inset-x-0 top-0 z-50">
+  <nav class="mx-auto flex h-[72px] max-w-7xl items-center gap-3 px-5 sm:px-8 lg:px-12" aria-label="Principal" data-i18n-attr="aria-label:nav.aria">
+    <a href="#inicio" class="mr-auto flex min-w-0 items-center gap-2.5" aria-label="Gabonetako Etxea · Irun, ir al inicio" data-i18n-attr="aria-label:logo.aria">
+      <svg class="size-7 shrink-0 text-oro sm:size-8" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="logo-texto truncate text-[1.05rem] leading-none sm:text-[1.25rem]">Gabonetako Etxea<span class="hidden text-oro min-[420px]:inline"> · Irun</span></span>
+    </a>
+    <ul class="hidden items-center gap-7 lg:flex">
+      <li><a class="nav-enlace" href="#experiencia" data-i18n="nav.experiencia">La Experiencia</a></li>
+      <li><a class="nav-enlace" href="#mundos" data-i18n="nav.mundos">Los Mundos</a></li>
+      <li><a class="nav-enlace" href="#personajes" data-i18n="nav.personajes">Personajes</a></li>
+      <li><a class="nav-enlace" href="#horarios" data-i18n="nav.horarios">Horarios</a></li>
+      <li><a class="nav-enlace" href="#entradas" data-i18n="nav.entradas">Entradas</a></li>
+    </ul>
+    <div class="flex items-center gap-2 sm:gap-4 lg:ml-6">
+      <div class="idiomas" role="group" aria-label="Idioma / Hizkuntza">
+        <button type="button" class="idioma-btn" data-idioma="es" lang="es" aria-pressed="true" title="Castellano">ES</button>
+        <span class="idiomas-sep" aria-hidden="true">|</span>
+        <button type="button" class="idioma-btn" data-idioma="eu" lang="eu" aria-pressed="false" title="Euskara">EU</button>
+      </div>
+      <a href="#entradas" class="btn btn-primario btn-sm hidden sm:inline-flex" data-taquilla data-i18n="nav.cta">Comprar entradas</a>
+      <button type="button" id="btn-menu" class="btn-menu lg:hidden" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <span class="btn-menu-lineas" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+  <div id="menu-movil" class="menu-movil lg:hidden" hidden>
+    <ul>
+      <li><a class="nav-movil" href="#experiencia" data-i18n="nav.experiencia">La Experiencia</a></li>
+      <li><a class="nav-movil" href="#mundos" data-i18n="nav.mundos">Los Mundos</a></li>
+      <li><a class="nav-movil" href="#personajes" data-i18n="nav.personajes">Personajes</a></li>
+      <li><a class="nav-movil" href="#horarios" data-i18n="nav.horarios">Horarios</a></li>
+      <li><a class="nav-movil" href="#entradas" data-i18n="nav.entradas">Entradas</a></li>
+    </ul>
+    <a href="#entradas" class="btn btn-primario btn-lg mt-6 w-full" data-taquilla data-i18n="nav.cta">Comprar entradas</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ═══════════ B · HERO ═══════════ -->
+<section id="inicio" class="hero" aria-labelledby="titulo-hero">
+  <div class="hero-fondo">
+    <!-- Ilustración de respaldo: la casa enciende sus luces. Se ve mientras no exista la foto real. -->
+    <svg id="arte-hero" class="hero-arte" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="h-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03110B"/><stop offset=".55" stop-color="#0B281E"/><stop offset="1" stop-color="#184A37"/></linearGradient>
+        <radialGradient id="h-halo" cx="1100" cy="660" r="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E5B85C" stop-opacity=".32"/><stop offset=".4" stop-color="#E5B85C" stop-opacity=".1"/><stop offset="1" stop-color="#E5B85C" stop-opacity="0"/></radialGradient>
+        <linearGradient id="h-luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".55" stop-color="#F3C96D"/><stop offset="1" stop-color="#D2963C"/></linearGradient>
+        <linearGradient id="h-nieve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4ECE7"/><stop offset=".4" stop-color="#AFC3B9"/><stop offset="1" stop-color="#4D6A5E"/></linearGradient>
+        <linearGradient id="h-haz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".8"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></linearGradient>
+        <radialGradient id="h-luna-halo"><stop offset="0" stop-color="#F6E3B4" stop-opacity=".2"/><stop offset=".45" stop-color="#F6E3B4" stop-opacity=".06"/><stop offset="1" stop-color="#F6E3B4" stop-opacity="0"/></radialGradient>
+        <filter id="h-resplandor" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="h-bokeh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#h-cielo)"/>
+      <g fill="#FAF5EB">
+        <circle cx="60" cy="80" r="1.4" opacity=".8"/><circle class="h-titila" style="--d:.4s" cx="140" cy="190" r="1.1" opacity=".7"/>
+        <circle cx="210" cy="60" r="1.8" opacity=".9"/><circle cx="300" cy="140" r="1.1" opacity=".6"/>
+        <circle class="h-titila" style="--d:1.2s" cx="380" cy="40" r="1.3" opacity=".7"/><circle cx="450" cy="220" r=".9" opacity=".5"/>
+        <circle cx="520" cy="110" r="1.6" opacity=".85"/><circle class="h-titila" style="--d:2s" cx="610" cy="50" r="1" opacity=".6"/>
+        <circle cx="680" cy="180" r="1.2" opacity=".7"/><circle class="h-titila" style="--d:.8s" cx="760" cy="90" r="1.9" opacity=".9"/>
+        <circle cx="830" cy="240" r="1" opacity=".55"/><circle cx="900" cy="40" r="1.3" opacity=".75"/>
+        <circle class="h-titila" style="--d:2.6s" cx="980" cy="150" r="1.1" opacity=".6"/><circle cx="1050" cy="70" r="1.5" opacity=".8"/>
+        <circle cx="1130" cy="200" r="1" opacity=".5"/><circle class="h-titila" style="--d:1.6s" cx="1200" cy="110" r="1.7" opacity=".85"/>
+        <circle cx="1270" cy="40" r="1" opacity=".6"/><circle cx="1330" cy="250" r="1.2" opacity=".6"/>
+        <circle class="h-titila" style="--d:3s" cx="1530" cy="56" r="1.3" opacity=".7"/><circle cx="1575" cy="230" r="1" opacity=".55"/>
+        <circle cx="100" cy="300" r="1.1" opacity=".5"/><circle class="h-titila" style="--d:2.2s" cx="250" cy="330" r="1.4" opacity=".6"/>
+        <circle cx="560" cy="320" r="1" opacity=".45"/><circle cx="720" cy="380" r="1.2" opacity=".5"/>
+        <circle class="h-titila" style="--d:.2s" cx="950" cy="330" r="1.4" opacity=".55"/><circle cx="1180" cy="330" r="1" opacity=".45"/>
+        <circle cx="1530" cy="330" r="1.2" opacity=".5"/><circle cx="40" cy="430" r="1" opacity=".4"/>
+        <circle class="h-titila" style="--d:1.4s" cx="420" cy="430" r="1.2" opacity=".45"/><circle cx="860" cy="440" r="1" opacity=".4"/>
+        <circle cx="330" cy="250" r=".8" opacity=".5"/><circle class="h-titila" style="--d:2.8s" cx="640" cy="260" r=".9" opacity=".5"/>
+        <circle cx="1010" cy="270" r=".8" opacity=".45"/><circle cx="1400" cy="300" r=".9" opacity=".5"/>
+      </g>
+      <g class="h-luna">
+        <circle cx="1440" cy="150" r="130" fill="url(#h-luna-halo)"/>
+        <path transform="translate(1364 74) scale(1.4)" fill="#F6E3B4" opacity=".92" d="M52.37 24.05A30 30 0 1 0 82.3 63.95 25 25 0 1 1 52.37 24.05z"/>
+      </g>
+      <!-- Montes (guiño a la silueta de Aiako Harria) -->
+      <path fill="#0C2D22" d="M0 640 90 612l70 14 80-42 60 16 70-42 50 16 50-36 50 32 70-24 50 34 80 18 80-10 80 30 80-20 80 30 80-20 80 30 100-20 100 30 100-20 100 20V1000H0z"/>
+      <path fill="#082319" d="M0 712c180-26 360-20 540-6s360-16 540-6 360 14 520 4v296H0z"/>
+      <rect width="1600" height="1000" fill="url(#h-halo)"/>
+      <!-- La casa -->
+      <rect x="938" y="438" width="26" height="48" fill="#06180F"/><rect x="932" y="432" width="38" height="9" rx="3" fill="#E6EDE9"/>
+      <rect x="1236" y="438" width="26" height="48" fill="#06180F"/><rect x="1230" y="432" width="38" height="9" rx="3" fill="#E6EDE9"/>
+      <path d="M846 560 906 478h388l60 82z" fill="#06180F"/>
+      <path d="M846 560 906 478h388l60 82" fill="none" stroke="#E6EDE9" stroke-width="5" stroke-linejoin="round" opacity=".9"/>
+      <rect x="860" y="558" width="480" height="266" fill="#0E2F23"/>
+      <rect x="852" y="554" width="496" height="9" fill="#0A2219"/>
+      <rect x="860" y="800" width="480" height="24" fill="#0A261C"/>
+      <rect x="1040" y="520" width="120" height="304" fill="#113628"/>
+      <path d="M1026 526 1100 452l74 74z" fill="#0A2219"/>
+      <path d="M1026 526 1100 452l74 74" fill="none" stroke="#E6EDE9" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="1100" cy="494" r="16" fill="#081E16"/>
+      <circle class="h-luz" style="--d:1.05s" cx="1100" cy="494" r="12" fill="url(#h-luz)" filter="url(#h-resplandor)"/>
+      <g fill="#081E16">
+        <rect x="898" y="592" width="38" height="60" rx="3"/><rect x="972" y="592" width="38" height="60" rx="3"/>
+        <rect x="1190" y="592" width="38" height="60" rx="3"/><rect x="1264" y="592" width="38" height="60" rx="3"/>
+        <rect x="898" y="692" width="38" height="72" rx="3"/><rect x="972" y="692" width="38" height="72" rx="3"/>
+        <rect x="1190" y="692" width="38" height="72" rx="3"/><rect x="1264" y="692" width="38" height="72" rx="3"/>
+        <path d="M1081 652v-52a19 19 0 0 1 38 0v52z"/>
+      </g>
+      <g fill="url(#h-luz)" filter="url(#h-resplandor)">
+        <rect class="h-luz" style="--d:1.15s" x="898" y="592" width="38" height="60" rx="3"/>
+        <rect class="h-luz" style="--d:.85s" x="972" y="592" width="38" height="60" rx="3"/>
+        <rect class="h-luz" style="--d:1.35s" x="1190" y="592" width="38" height="60" rx="3"/>
+        <rect class="h-luz" style="--d:.7s" x="1264" y="592" width="38" height="60" rx="3"/>
+        <rect class="h-luz" style="--d:.55s" x="898" y="692" width="38" height="72" rx="3"/>
+        <rect class="h-luz" style="--d:1.45s" x="972" y="692" width="38" height="72" rx="3"/>
+        <rect class="h-luz" style="--d:.95s" x="1190" y="692" width="38" height="72" rx="3"/>
+        <rect class="h-luz" style="--d:1.25s" x="1264" y="692" width="38" height="72" rx="3"/>
+        <path class="h-luz" style="--d:1.55s" d="M1081 652v-52a19 19 0 0 1 38 0v52z"/>
+      </g>
+      <path fill="none" stroke="#0E2F23" stroke-width="3" d="M917 592v60M898 617h38M991 592v60M972 617h38M1209 592v60M1190 617h38M1283 592v60M1264 617h38M917 692v72M898 722h38M991 692v72M972 722h38M1209 692v72M1190 722h38M1283 692v72M1264 722h38M1100 583v69M1081 620h38"/>
+      <path fill="none" stroke="#E6EDE9" stroke-width="5" stroke-linecap="round" d="M894 654h46M968 654h46M1186 654h46M1260 654h46M894 766h46M968 766h46M1186 766h46M1260 766h46"/>
+      <path d="M1068 658h64" stroke="#0A2219" stroke-width="6"/>
+      <path d="M1074 658v18M1086 658v18M1098 658v18M1110 658v18M1122 658v18M1068 676h64" stroke="#0A2219" stroke-width="3"/>
+      <path d="M1068 655h64" stroke="#E6EDE9" stroke-width="3" stroke-linecap="round"/>
+      <!-- Puerta abierta con corona -->
+      <path d="M1066 824v-70a34 34 0 0 1 68 0v70z" fill="#0A2219"/>
+      <path class="h-luz" style="--d:1.75s" d="M1072 824v-68a28 28 0 0 1 56 0v68z" fill="url(#h-luz)" filter="url(#h-resplandor)"/>
+      <path d="M1072 824 1058 832v-68l14-8zM1128 824l14 8v-68l-14-8z" fill="#5C0E15"/>
+      <circle cx="1100" cy="702" r="12" fill="none" stroke="#1E5A3F" stroke-width="7"/>
+      <path d="M1093 712l7-5 7 5M1100 707v8" fill="none" stroke="#B8222C" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#C9343C"><circle cx="1091" cy="696" r="1.8"/><circle cx="1108" cy="699" r="1.8"/><circle cx="1103" cy="692" r="1.6"/></g>
+      <!-- Guirnalda de luces -->
+      <path d="M860 566q30 24 60 0q30 24 60 0q30 24 60 0q30 24 60 0q30 24 60 0q30 24 60 0q30 24 60 0q30 24 60 0" fill="none" stroke="#164632" stroke-width="2"/>
+      <g class="h-luz" style="--d:2s" filter="url(#h-resplandor)">
+        <g fill="#F6D58A"><circle cx="875" cy="575" r="3.2"/><circle cx="935" cy="575" r="3.2"/><circle cx="995" cy="575" r="3.2"/><circle cx="1055" cy="575" r="3.2"/><circle cx="1115" cy="575" r="3.2"/><circle cx="1175" cy="575" r="3.2"/><circle cx="1235" cy="575" r="3.2"/><circle cx="1295" cy="575" r="3.2"/></g>
+        <g fill="#E0505A"><circle cx="890" cy="578" r="3.2"/><circle cx="950" cy="578" r="3.2"/><circle cx="1010" cy="578" r="3.2"/><circle cx="1070" cy="578" r="3.2"/><circle cx="1130" cy="578" r="3.2"/><circle cx="1190" cy="578" r="3.2"/><circle cx="1250" cy="578" r="3.2"/><circle cx="1310" cy="578" r="3.2"/></g>
+        <g fill="#FAF5EB"><circle cx="905" cy="575" r="3.2"/><circle cx="965" cy="575" r="3.2"/><circle cx="1025" cy="575" r="3.2"/><circle cx="1085" cy="575" r="3.2"/><circle cx="1145" cy="575" r="3.2"/><circle cx="1205" cy="575" r="3.2"/><circle cx="1265" cy="575" r="3.2"/><circle cx="1325" cy="575" r="3.2"/></g>
+      </g>
+      <!-- Abetos -->
+      <g fill="#05170F">
+        <path d="M790 664 820 710H808l26 46h-16l30 68H732l30-68h-16l26-46h-12z"/>
+        <path d="M1410 664 1440 710h-12l26 46h-16l30 68h-116l30-68h-16l26-46h-12z"/>
+      </g>
+      <path d="M762 710h10M808 710h12M748 756h14M818 756h14M1380 710h12M1428 710h12M1368 756h14M1438 756h14" stroke="#DCE6E1" stroke-width="3.5" stroke-linecap="round"/>
+      <g class="h-luz" style="--d:2.1s" fill="#F6D58A" filter="url(#h-resplandor)">
+        <circle cx="782" cy="700" r="2.6"/><circle cx="800" cy="728" r="2.6"/><circle cx="772" cy="745" r="2.6"/><circle cx="812" cy="772" r="2.6"/><circle cx="788" cy="790" r="2.6"/><circle cx="760" cy="806" r="2.6"/><circle cx="826" cy="806" r="2.6"/>
+        <circle cx="1402" cy="700" r="2.6"/><circle cx="1420" cy="728" r="2.6"/><circle cx="1392" cy="745" r="2.6"/><circle cx="1432" cy="772" r="2.6"/><circle cx="1408" cy="790" r="2.6"/><circle cx="1380" cy="806" r="2.6"/><circle cx="1446" cy="806" r="2.6"/>
+      </g>
+      <use href="#i-estrella" x="780" y="646" width="20" height="20" style="color:#E5B85C"/>
+      <use href="#i-estrella" x="1400" y="646" width="20" height="20" style="color:#E5B85C"/>
+      <!-- Nieve en el suelo y haz de luz de la puerta -->
+      <path d="M0 832c260-24 520 8 800-8s520-6 800 10v166H0z" fill="url(#h-nieve)"/>
+      <path class="h-luz" style="--d:1.85s" d="M1072 824h56l110 176H962z" fill="url(#h-haz)"/>
+      <!-- Abetos en primer plano -->
+      <g fill="#020D08">
+        <path d="M60 520 120 620H96l62 100h-34l70 120h-46l72 160H-100l72-160h-46l70-120H-38l62-100H0z"/>
+        <path d="M1560 560 1616 650h-22l58 92h-32l64 110h-42l66 148H1412l66-148h-42l64-110h-32l58-92h-22z"/>
+      </g>
+      <g filter="url(#h-bokeh)">
+        <circle cx="1470" cy="880" r="40" fill="#E5B85C" opacity=".28"/><circle cx="1330" cy="950" r="26" fill="#D9434B" opacity=".3"/>
+        <circle cx="380" cy="930" r="34" fill="#E5B85C" opacity=".2"/><circle cx="560" cy="975" r="20" fill="#FAF5EB" opacity=".18"/>
+      </g>
+    </svg>
+    <!-- REEMPLAZAR CON FOTO REAL [FOTO_HERO]: fachada iluminada de Ikust Alaia o interior mágico navideño.
+         Horizontal, mínimo 2400 × 1500 px, JPG o WebP de menos de 450 KB. Guarda la foto como img/hero-ikust-alaia.jpg
+         o cambia este src. Ajusta el encuadre con la clase .hero-foto (object-position). -->
+    <img class="ph-img hero-foto" src="img/hero-ikust-alaia.jpg" alt="Fachada del Palacio Ikust Alaia iluminada por Navidad" data-i18n-attr="alt:hero.foto.alt" fetchpriority="high" decoding="async">
+    <div class="hero-velo" aria-hidden="true"></div>
+  </div>
+  <div class="hero-marco" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="hero-contenido mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="max-w-[40rem]">
+      <p class="hero-insignia intro" style="--d:.15s"><svg aria-hidden="true"><use href="#i-destello"/></svg><span data-i18n="hero.insignia">La gran novedad de las Navidades de 2026 en Irun</span></p>
+      <h1 id="titulo-hero" class="hero-titulo">
+        <span class="hero-nombre intro-luz" style="--d:.35s">Gabonetako Etxea</span><span class="sr-only">: </span>
+        <span class="hero-lema intro" style="--d:.8s" data-i18n="hero.lema">Donde nace la magia de la Navidad</span>
+      </h1>
+      <p class="hero-texto intro" style="--d:.95s" data-i18n-html="hero.texto">Adéntrate en un recorrido teatralizado y bilingüe por las salas secretas de la Navidad en el Palacio Ikust Alaia. <strong>Del 5 de diciembre de 2026 al 3 de enero de 2027.</strong></p>
+      <div class="intro mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--d:1.1s">
+        <a href="#entradas" class="btn btn-primario btn-lg btn-latido" data-i18n="hero.cta1">Reservar entradas (desde 3 €)</a>
+        <a href="#horarios" class="btn btn-fantasma btn-lg" data-i18n="hero.cta2">Ver horarios y recorrido</a>
+      </div>
+      <p id="estado-apertura" class="hero-estado intro" style="--d:1.3s" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ C · LA EXPERIENCIA: EL PASAPORTE MÁGICO ═══════════ -->
+<section id="experiencia" class="seccion seccion-continua" aria-labelledby="titulo-experiencia">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
+    <div class="revelar lg:col-span-5">
+      <h2 id="titulo-experiencia" class="titulo-seccion" data-i18n="exp.titulo">Un viaje interactivo con tu propio Pasaporte Mágico</h2>
+      <p class="texto-seccion mt-6" data-i18n="exp.texto">Al cruzar las puertas de Gabonetako Etxea, cada niño y niña recibirá un pasaporte especial que deberá ir sellando en cada sala a medida que avanza por el recorrido y supera la aventura.</p>
+      <p class="pista mt-8"><svg aria-hidden="true"><use href="#i-sello"/></svg><span data-i18n="exp.pista">Pruébalo: toca los cuatro sellos.</span></p>
+    </div>
+
+    <div class="revelar lg:col-span-7" style="--d:.12s">
+      <div id="pasaporte" class="pasaporte" role="group" aria-label="Pasaporte Mágico interactivo" data-i18n-attr="aria-label:pp.aria">
+        <div class="pasaporte-tapa">
+          <div class="pasaporte-hojas">
+            <!-- Página de datos del viajero -->
+            <div class="hoja hoja-datos">
+              <div class="pp-cabecera">
+                <svg aria-hidden="true"><use href="#i-logo"/></svg>
+                <div>
+                  <p class="pp-titulo" data-i18n="pp.titulo">Pasaporte Mágico</p>
+                  <p class="pp-sub">Gabonetako Etxea · Irun</p>
+                </div>
+              </div>
+              <div class="mt-6 flex gap-4">
+                <div class="pp-retrato" aria-hidden="true"><svg><use href="#c-estrella"/></svg></div>
+                <dl class="pp-campos">
+                  <div>
+                    <dt><label for="nombre-viajero" data-i18n="pp.viajero">Viajero/a</label></dt>
+                    <dd><input id="nombre-viajero" class="pp-input" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Escribe tu nombre" data-i18n-attr="placeholder:pp.nombre.ph"></dd>
+                  </div>
+                  <div><dt data-i18n="pp.expedido">Expedido en</dt><dd>Irun</dd></div>
+                  <div><dt data-i18n="pp.valido">Válido</dt><dd>5/12/2026 – 3/1/2027</dd></div>
+                  <div><dt data-i18n="pp.numero">N.º</dt><dd id="pp-numero">GE-2026-0001</dd></div>
+                </dl>
+              </div>
+              <div class="pp-progreso">
+                <p data-i18n="pp.conseguidos">Sellos conseguidos</p>
+                <ol class="pp-estrellas" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+                <p id="pp-contador" class="sr-only">0 de 4 sellos</p>
+              </div>
+            </div>
+
+            <!-- Página de sellos: cada sala se sella al tocarla -->
+            <div class="hoja hoja-sellos">
+              <p class="font-display text-[1.15rem] font-medium" data-i18n="pp.sellos">Sellos de las salas</p>
+              <ul class="pp-rejilla">
+                <li>
+                  <button type="button" class="hueco-sello" data-sala="1" aria-pressed="false" aria-label="Sellar la sala 1: La Fábrica de Juguetes">
+                    <span class="hueco-vacio" aria-hidden="true"><span class="hueco-num" data-i18n="sala.1">Sala 1</span><span class="hueco-nombre" data-i18n="pp.s1">La Fábrica de Juguetes</span></span>
+                    <svg class="sello sello--rojo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                      <defs><path id="arco-1" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+                      <g filter="url(#tinta)">
+                        <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.4"/>
+                        <circle cx="60" cy="60" r="38.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <text class="sello-texto" fill="currentColor"><textPath href="#arco-1" textLength="276" lengthAdjust="spacing" data-i18n="st.1">SALA 1 ★ GABONETAKO ETXEA ★ IRUN 2026 ★</textPath></text>
+                        <use href="#m-engranajes" x="31" y="31" width="58" height="58"/>
+                      </g>
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="hueco-sello" data-sala="2" aria-pressed="false" aria-label="Sellar la sala 2: Olentzero y Mari Domingi">
+                    <span class="hueco-vacio" aria-hidden="true"><span class="hueco-num" data-i18n="sala.2">Sala 2</span><span class="hueco-nombre" data-i18n="pp.s2">Olentzero y Mari Domingi</span></span>
+                    <svg class="sello sello--oro" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                      <defs><path id="arco-2" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+                      <g filter="url(#tinta-oro)">
+                        <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.4"/>
+                        <circle cx="60" cy="60" r="38.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <text class="sello-texto" fill="currentColor"><textPath href="#arco-2" textLength="276" lengthAdjust="spacing" data-i18n="st.2">SALA 2 ★ GABONETAKO ETXEA ★ IRUN 2026 ★</textPath></text>
+                        <use href="#m-baserri" x="31" y="31" width="58" height="58"/>
+                      </g>
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="hueco-sello" data-sala="3" aria-pressed="false" aria-label="Sellar la sala 3: Campamento de los Reyes Magos">
+                    <span class="hueco-vacio" aria-hidden="true"><span class="hueco-num" data-i18n="sala.3">Sala 3</span><span class="hueco-nombre" data-i18n="pp.s3">Campamento de los Reyes Magos</span></span>
+                    <svg class="sello sello--rojo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                      <defs><path id="arco-3" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+                      <g filter="url(#tinta)">
+                        <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.4"/>
+                        <circle cx="60" cy="60" r="38.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <text class="sello-texto" fill="currentColor"><textPath href="#arco-3" textLength="276" lengthAdjust="spacing" data-i18n="st.3">SALA 3 ★ GABONETAKO ETXEA ★ IRUN 2026 ★</textPath></text>
+                        <use href="#m-tiendas" x="31" y="31" width="58" height="58"/>
+                      </g>
+                    </svg>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="hueco-sello" data-sala="4" aria-pressed="false" aria-label="Sellar la sala 4: El Mundo de los Sueños">
+                    <span class="hueco-vacio" aria-hidden="true"><span class="hueco-num" data-i18n="sala.4">Sala 4</span><span class="hueco-nombre" data-i18n="pp.s4">El Mundo de los Sueños</span></span>
+                    <svg class="sello sello--oro" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                      <defs><path id="arco-4" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+                      <g filter="url(#tinta-oro)">
+                        <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.4"/>
+                        <circle cx="60" cy="60" r="38.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <text class="sello-texto" fill="currentColor"><textPath href="#arco-4" textLength="276" lengthAdjust="spacing" data-i18n="st.4">SALA 4 ★ GABONETAKO ETXEA ★ IRUN 2026 ★</textPath></text>
+                        <use href="#m-luna" x="31" y="31" width="58" height="58"/>
+                      </g>
+                    </svg>
+                  </button>
+                </li>
+              </ul>
+              <button type="button" id="btn-reiniciar" class="pp-reiniciar" hidden data-i18n="pp.reiniciar">Volver a empezar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="pasaporte-fin" class="pasaporte-fin" role="status" hidden>
+        <div>
+          <p id="pp-fin-titulo" class="font-display text-2xl font-medium text-oro-claro">¡Pasaporte completo!</p>
+          <p class="mt-1 text-papel/80" data-i18n="pp.fin.texto">Así quedará al terminar el recorrido por Ikust Alaia.</p>
+        </div>
+        <a href="#entradas" class="btn btn-primario" data-i18n="pp.fin.cta">Reservar entradas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ D · LOS 4 MUNDOS DEL RECORRIDO ═══════════ -->
+<section id="mundos" class="seccion papel feston" aria-labelledby="titulo-mundos">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="revelar max-w-2xl">
+      <h2 id="titulo-mundos" class="titulo-seccion" data-i18n="mundos.titulo">Los 4 mundos del recorrido</h2>
+      <p class="texto-seccion mt-5" data-i18n="mundos.texto">Cuatro salas temáticas, una detrás de otra, como las páginas de un cuento.</p>
+    </div>
+    <ol class="mt-14 grid gap-8 md:grid-cols-2 lg:gap-10">
+      <li class="revelar">
+        <article class="postal brillo" aria-labelledby="sala-1-titulo">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_SALA_1]: La Fábrica de Juguetes. Formato 4:3, mínimo 1600 × 1200 px.
+               Guarda la foto como img/sala-1-fabrica-juguetes.jpg o cambia el src. -->
+          <figure class="ph tono-terciopelo aspect-[4/3]" data-hueco="FOTO_SALA_1" data-medida="1600 × 1200 px">
+            <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#m-engranajes"/></svg></div>
+            <img class="ph-img" src="img/sala-1-fabrica-juguetes.jpg" alt="Sala de La Fábrica de Juguetes" data-i18n-attr="alt:sala1.alt" loading="lazy" decoding="async">
+          </figure>
+          <div class="postal-pie">
+            <div class="min-w-0">
+              <p class="postal-sala" data-i18n="sala.1">Sala 1</p>
+              <h3 id="sala-1-titulo" class="postal-titulo" data-i18n="sala1.titulo">La Fábrica de Juguetes</h3>
+              <p class="postal-texto" data-i18n="sala1.texto">Descubre los engranajes, talleres y secretos donde cobran vida los regalos más esperados.</p>
+            </div>
+            <div class="postal-franqueo" aria-hidden="true"><span class="sello-postal">1</span><svg class="matasellos"><use href="#d-matasellos"/></svg></div>
+          </div>
+        </article>
+      </li>
+      <li class="revelar" style="--d:.1s">
+        <article class="postal brillo" aria-labelledby="sala-2-titulo">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_SALA_2]: El Mundo de Olentzero y Mari Domingi. Formato 4:3, mínimo 1600 × 1200 px.
+               Guarda la foto como img/sala-2-olentzero-mari-domingi.jpg o cambia el src. -->
+          <figure class="ph tono-brasa bk-2 aspect-[4/3]" data-hueco="FOTO_SALA_2" data-medida="1600 × 1200 px">
+            <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#m-baserri"/></svg></div>
+            <img class="ph-img" src="img/sala-2-olentzero-mari-domingi.jpg" alt="Sala de El Mundo de Olentzero y Mari Domingi" data-i18n-attr="alt:sala2.alt" loading="lazy" decoding="async">
+          </figure>
+          <div class="postal-pie">
+            <div class="min-w-0">
+              <p class="postal-sala" data-i18n="sala.2">Sala 2</p>
+              <h3 id="sala-2-titulo" class="postal-titulo" data-i18n="sala2.titulo">El Mundo de Olentzero y Mari Domingi</h3>
+              <p class="postal-texto" data-i18n="sala2.texto">Un rincón lleno de tradición, calor de hogar y magia vasca junto a los protagonistas de nuestra Navidad.</p>
+            </div>
+            <div class="postal-franqueo" aria-hidden="true"><span class="sello-postal sello-postal--noche">2</span><svg class="matasellos"><use href="#d-matasellos"/></svg></div>
+          </div>
+        </article>
+      </li>
+      <li class="revelar">
+        <article class="postal brillo" aria-labelledby="sala-3-titulo">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_SALA_3]: El Campamento de los Reyes Magos. Formato 4:3, mínimo 1600 × 1200 px.
+               Guarda la foto como img/sala-3-campamento-reyes-magos.jpg o cambia el src. -->
+          <figure class="ph tono-noche bk-3 aspect-[4/3]" data-hueco="FOTO_SALA_3" data-medida="1600 × 1200 px">
+            <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#m-tiendas"/></svg></div>
+            <img class="ph-img" src="img/sala-3-campamento-reyes-magos.jpg" alt="Sala de El Campamento de los Reyes Magos" data-i18n-attr="alt:sala3.alt" loading="lazy" decoding="async">
+          </figure>
+          <div class="postal-pie">
+            <div class="min-w-0">
+              <p class="postal-sala" data-i18n="sala.3">Sala 3</p>
+              <h3 id="sala-3-titulo" class="postal-titulo" data-i18n="sala3.titulo">El Campamento de los Reyes Magos</h3>
+              <p class="postal-texto" data-i18n="sala3.texto">Visita el campamento real llegado de Oriente donde se preparan las cartas y los deseos de última hora.</p>
+            </div>
+            <div class="postal-franqueo" aria-hidden="true"><span class="sello-postal">3</span><svg class="matasellos"><use href="#d-matasellos"/></svg></div>
+          </div>
+        </article>
+      </li>
+      <li class="revelar" style="--d:.1s">
+        <article class="postal brillo" aria-labelledby="sala-4-titulo">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_SALA_4]: El Mundo de los Sueños. Formato 4:3, mínimo 1600 × 1200 px.
+               Guarda la foto como img/sala-4-mundo-suenos.jpg o cambia el src. -->
+          <figure class="ph tono-sueno bk-4 aspect-[4/3]" data-hueco="FOTO_SALA_4" data-medida="1600 × 1200 px">
+            <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#m-luna"/></svg></div>
+            <img class="ph-img" src="img/sala-4-mundo-suenos.jpg" alt="Sala de El Mundo de los Sueños" data-i18n-attr="alt:sala4.alt" loading="lazy" decoding="async">
+          </figure>
+          <div class="postal-pie">
+            <div class="min-w-0">
+              <p class="postal-sala" data-i18n="sala.4">Sala 4</p>
+              <h3 id="sala-4-titulo" class="postal-titulo" data-i18n="sala4.titulo">El Mundo de los Sueños</h3>
+              <p class="postal-texto" data-i18n="sala4.texto">Un espacio sensorial envuelto en estrellas donde la fantasía y la ilusión de los más pequeños se hacen realidad.</p>
+            </div>
+            <div class="postal-franqueo" aria-hidden="true"><span class="sello-postal sello-postal--noche">4</span><svg class="matasellos"><use href="#d-matasellos"/></svg></div>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ E · LOS ANFITRIONES DE LA CASA ═══════════ -->
+<section id="personajes" class="seccion noche-cielo" aria-labelledby="titulo-personajes">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="revelar max-w-2xl">
+      <h2 id="titulo-personajes" class="titulo-seccion" data-i18n="pj.titulo">Los personajes que te acompañarán</h2>
+      <p class="texto-seccion mt-5" data-i18n="pj.texto">Un elenco cercano guiará a las familias durante toda la visita en euskera y castellano.</p>
+    </div>
+  </div>
+  <div class="guirnalda-wrap revelar" style="--d:.1s">
+    <ul class="guirnalda">
+      <li class="personaje" style="--hilo:2.75rem">
+        <div class="colgante">
+          <span class="hilo" aria-hidden="true"></span><span class="casquillo" aria-hidden="true"></span>
+          <div class="medallon">
+            <!-- REEMPLAZAR CON FOTO REAL [FOTO_PERSONAJE_GABON]: retrato cuadrado, mínimo 800 × 800 px. img/personaje-gabon.jpg -->
+            <figure class="ph tono-terciopelo aspect-square rounded-full" data-hueco="FOTO_PERSONAJE_GABON" data-medida="800 × 800 px">
+              <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#c-llave"/></svg></div>
+              <img class="ph-img" src="img/personaje-gabon.jpg" alt="Gabon" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+        <h3 class="personaje-nombre">Gabon</h3>
+        <p class="personaje-rol" data-i18n="pj.gabon">El entrañable dueño de la casa.</p>
+      </li>
+      <li class="personaje" style="--hilo:5.5rem">
+        <div class="colgante">
+          <span class="hilo" aria-hidden="true"></span><span class="casquillo" aria-hidden="true"></span>
+          <div class="medallon">
+            <!-- REEMPLAZAR CON FOTO REAL [FOTO_PERSONAJE_MISTER_JOLAS]: retrato cuadrado, mínimo 800 × 800 px. img/personaje-mister-jolas.jpg -->
+            <figure class="ph tono-noche bk-2 aspect-square rounded-full" data-hueco="FOTO_PERSONAJE_MISTER_JOLAS" data-medida="800 × 800 px">
+              <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#c-sombrero"/></svg></div>
+              <img class="ph-img" src="img/personaje-mister-jolas.jpg" alt="Mister Jolas" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+        <h3 class="personaje-nombre">Mister Jolas</h3>
+        <p class="personaje-rol" data-i18n="pj.jolas">El maestro del juego y las sorpresas.</p>
+      </li>
+      <li class="personaje" style="--hilo:3.75rem">
+        <div class="colgante">
+          <span class="hilo" aria-hidden="true"></span><span class="casquillo" aria-hidden="true"></span>
+          <div class="medallon">
+            <!-- REEMPLAZAR CON FOTO REAL [FOTO_PERSONAJE_GALTZAGORRI]: retrato cuadrado, mínimo 800 × 800 px. img/personaje-galtzagorri.jpg -->
+            <figure class="ph tono-terciopelo bk-3 aspect-square rounded-full" data-hueco="FOTO_PERSONAJE_GALTZAGORRI" data-medida="800 × 800 px">
+              <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#c-calcetin"/></svg></div>
+              <img class="ph-img" src="img/personaje-galtzagorri.jpg" alt="Galtzagorri" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+        <h3 class="personaje-nombre">Galtzagorri</h3>
+        <p class="personaje-rol" data-i18n="pj.galtzagorri">Travieso, rápido y siempre dispuesto a ayudar.</p>
+      </li>
+      <li class="personaje" style="--hilo:6.5rem">
+        <div class="colgante">
+          <span class="hilo" aria-hidden="true"></span><span class="casquillo" aria-hidden="true"></span>
+          <div class="medallon">
+            <!-- REEMPLAZAR CON FOTO REAL [FOTO_PERSONAJE_IZARTXO]: retrato cuadrado, mínimo 800 × 800 px. img/personaje-izartxo.jpg -->
+            <figure class="ph tono-sueno aspect-square rounded-full" data-hueco="FOTO_PERSONAJE_IZARTXO" data-medida="800 × 800 px">
+              <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#c-estrella"/></svg></div>
+              <img class="ph-img" src="img/personaje-izartxo.jpg" alt="Izartxo" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+        <h3 class="personaje-nombre">Izartxo</h3>
+        <p class="personaje-rol" data-i18n="pj.izartxo">La guardiana de la luz y las estrellas.</p>
+      </li>
+      <li class="personaje" style="--hilo:4.25rem">
+        <div class="colgante">
+          <span class="hilo" aria-hidden="true"></span><span class="casquillo" aria-hidden="true"></span>
+          <div class="medallon">
+            <!-- REEMPLAZAR CON FOTO REAL [FOTO_PERSONAJE_AMETS]: retrato cuadrado, mínimo 800 × 800 px. img/personaje-amets.jpg -->
+            <figure class="ph tono-noche bk-4 aspect-square rounded-full" data-hueco="FOTO_PERSONAJE_AMETS" data-medida="800 × 800 px">
+              <div class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#m-luna"/></svg></div>
+              <img class="ph-img" src="img/personaje-amets.jpg" alt="Amets" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+        <h3 class="personaje-nombre">Amets</h3>
+        <p class="personaje-rol" data-i18n="pj.amets">El guía del mundo de los sueños.</p>
+      </li>
+    </ul>
+    <p class="pista-deslizar lg:hidden" data-i18n="pj.deslizar">Desliza para conocer a los cinco.</p>
+  </div>
+</section>
+
+<!-- ═══════════ F · GALERÍA ═══════════ -->
+<section id="galeria" class="seccion papel feston" aria-labelledby="titulo-galeria">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-12">
+    <div class="revelar max-w-2xl">
+      <h2 id="titulo-galeria" class="titulo-seccion" data-i18n="gal.titulo">Así se vive la magia por dentro</h2>
+      <p class="texto-seccion mt-5" data-i18n="gal.texto">Toca cualquier foto para verla en grande.</p>
+    </div>
+    <ul class="mt-14 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-14">
+      <li class="revelar">
+        <button type="button" class="polaroid" style="--giro:-2.2deg" aria-haspopup="dialog">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_GALERIA_1]: mínimo 1600 px de lado. Se recorta en cuadrado en la miniatura y se ve entera al ampliarla.
+               Opcional: data-grande="img/galeria-1-grande.jpg" para una versión más grande en el visor. -->
+          <span class="ph tono-terciopelo aspect-square" data-hueco="FOTO_GALERIA_1" data-medida="1600 × 1600 px">
+            <span class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#g-regalo"/></svg></span>
+            <img class="ph-img" src="img/galeria-1.jpg" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="polaroid-pie" data-i18n="gal.1">Talleres donde nacen los juguetes</span>
+        </button>
+      </li>
+      <li class="revelar" style="--d:.08s">
+        <button type="button" class="polaroid polaroid--roja" style="--giro:1.6deg" aria-haspopup="dialog">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_GALERIA_2]: img/galeria-2.jpg -->
+          <span class="ph tono-brasa bk-2 aspect-square" data-hueco="FOTO_GALERIA_2" data-medida="1600 × 1600 px">
+            <span class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#g-vela"/></svg></span>
+            <img class="ph-img" src="img/galeria-2.jpg" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="polaroid-pie" data-i18n="gal.2">Al calor del hogar de Olentzero</span>
+        </button>
+      </li>
+      <li class="revelar" style="--d:.16s">
+        <button type="button" class="polaroid" style="--giro:-1.1deg" aria-haspopup="dialog">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_GALERIA_3]: img/galeria-3.jpg -->
+          <span class="ph tono-papel bk-3 aspect-square" data-hueco="FOTO_GALERIA_3" data-medida="1600 × 1600 px">
+            <span class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#g-carta"/></svg></span>
+            <img class="ph-img" src="img/galeria-3.jpg" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="polaroid-pie" data-i18n="gal.3">Cartas para los Reyes Magos</span>
+        </button>
+      </li>
+      <li class="revelar">
+        <button type="button" class="polaroid polaroid--roja" style="--giro:2deg" aria-haspopup="dialog">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_GALERIA_4]: img/galeria-4.jpg -->
+          <span class="ph tono-sueno bk-4 aspect-square" data-hueco="FOTO_GALERIA_4" data-medida="1600 × 1600 px">
+            <span class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#c-estrella"/></svg></span>
+            <img class="ph-img" src="img/galeria-4.jpg" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="polaroid-pie" data-i18n="gal.4">Bajo un cielo de estrellas</span>
+        </button>
+      </li>
+      <li class="revelar" style="--d:.08s">
+        <button type="button" class="polaroid" style="--giro:-1.7deg" aria-haspopup="dialog">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_GALERIA_5]: img/galeria-5.jpg -->
+          <span class="ph tono-noche bk-2 aspect-square" data-hueco="FOTO_GALERIA_5" data-medida="1600 × 1600 px">
+            <span class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#g-sello"/></svg></span>
+            <img class="ph-img" src="img/galeria-5.jpg" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="polaroid-pie" data-i18n="gal.5">Sello a sello, sala a sala</span>
+        </button>
+      </li>
+      <li class="revelar" style="--d:.16s">
+        <button type="button" class="polaroid polaroid--roja" style="--giro:1.2deg" aria-haspopup="dialog">
+          <!-- REEMPLAZAR CON FOTO REAL [FOTO_GALERIA_6]: img/galeria-6.jpg -->
+          <span class="ph tono-terciopelo bk-4 aspect-square" data-hueco="FOTO_GALERIA_6" data-medida="1600 × 1600 px">
+            <span class="ph-respaldo" aria-hidden="true"><svg class="ph-motivo"><use href="#g-arbol"/></svg></span>
+            <img class="ph-img" src="img/galeria-6.jpg" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="polaroid-pie" data-i18n="gal.6">La magia, en familia</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ G · CALENDARIO Y HORARIOS ═══════════ -->
+<section id="horarios" class="seccion noche-cielo" aria-labelledby="titulo-horarios">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="revelar max-w-2xl">
+      <h2 id="titulo-horarios" class="titulo-seccion" data-i18n="hor.titulo">Calendario y horarios de visita</h2>
+      <p class="texto-seccion mt-5" data-i18n="hor.texto">Las ventanas encendidas marcan los días en que la casa abre sus puertas. Toca una para ver su horario.</p>
+    </div>
+    <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- La cuadrícula se genera desde CONFIG (script del final) -->
+      <div class="fachada revelar lg:col-span-7">
+        <p class="fachada-titulo" data-i18n="cal.titulo">Diciembre 2026 – Enero 2027</p>
+        <div id="cal-semana" class="cal-semana" aria-hidden="true"></div>
+        <ol id="calendario" class="cal-rejilla" aria-label="Calendario de apertura" data-i18n-attr="aria-label:cal.aria"></ol>
+        <ul class="cal-leyenda">
+          <li><span class="mini-ventana mini-tarde" aria-hidden="true"></span><span data-i18n="cal.ley.tarde">Tarde (16:30–19:30)</span></li>
+          <li><span class="mini-ventana mini-manana" aria-hidden="true"></span><span data-i18n="cal.ley.manana">Mañana (11:30–13:30)</span></li>
+          <li><span class="mini-ventana mini-cerrado" aria-hidden="true"></span><span data-i18n="cal.ley.cerrado">Cerrado</span></li>
+          <li><span class="mini-hoy" aria-hidden="true"></span><span data-i18n="cal.ley.hoy">Hoy</span></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <div id="panel-dia" class="panel-dia revelar" aria-live="polite">
+          <p class="panel-dia-etiqueta">Calendario de apertura</p>
+          <p class="panel-dia-fecha">Del 5 de diciembre al 3 de enero</p>
+        </div>
+        <div class="horarios-tarjeta revelar" style="--d:.08s">
+          <div class="horario-fila">
+            <div><p class="horario-etiqueta" data-i18n="hor.habitual">Horario habitual</p><p class="horario-nota" data-i18n="hor.habitual.nota">Todos los días de apertura, salvo el 24 y el 31 de diciembre.</p></div>
+            <p class="horario-horas">16:30 – 19:30</p>
+          </div>
+          <div class="horario-fila">
+            <div><p class="horario-etiqueta" data-i18n="hor.especial">Horario especial</p><p class="horario-nota" data-i18n="hor.especial.nota">24 y 31 de diciembre, por la mañana.</p></div>
+            <p class="horario-horas">11:30 – 13:30</p>
+          </div>
+        </div>
+      </div>
+      <!-- Resumen en texto de los días de apertura -->
+      <dl class="dias-lista revelar md:grid-cols-[1.7fr_1fr] lg:col-span-12" style="--d:.14s">
+          <div>
+            <dt data-i18n="dias.dic">Días de apertura en diciembre de 2026</dt>
+            <dd>
+              <p class="dias-grupo" data-i18n="dias.puente">Puente y fines de semana</p>
+              <ul class="chips">
+                <li data-i18n="dias.c1">5, 6 y 7</li><li data-i18n="dias.c2">12 y 13</li><li data-i18n="dias.c3">19 y 20</li><li data-i18n="dias.c4">22</li>
+              </ul>
+              <p class="dias-grupo mt-4" data-i18n="dias.vacaciones">Vacaciones de Navidad</p>
+              <p class="mt-1.5" data-i18n-html="dias.vacaciones.texto">Del 24 al 31 de diciembre <span class="dias-excepto">(excepto el 25 de diciembre, cerrado)</span></p>
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="dias.ene">Días de apertura en enero de 2027</dt>
+            <dd><ul class="chips"><li data-i18n="dias.ene.chip">2 y 3</li></ul></dd>
+          </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ H · ENTRADAS, TARIFAS Y GUÍA PRÁCTICA ═══════════ -->
+<section id="entradas" class="seccion papel feston" aria-labelledby="titulo-entradas">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="revelar max-w-3xl">
+      <h2 id="titulo-entradas" class="titulo-seccion" data-i18n="tk.titulo">Entradas, tarifas y guía práctica para familias</h2>
+    </div>
+    <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
+      <!-- Columna 1: tarifas y compra -->
+      <div class="revelar">
+        <ul class="grid gap-5">
+          <li class="ticket-sombra">
+            <div class="ticket">
+              <div class="ticket-cuerpo">
+                <h3 class="ticket-titulo" data-i18n="tk.ind">Entrada individual</h3>
+                <p class="ticket-detalle" data-i18n="tk.ind.det">Cada persona asistente necesita la suya, también las adultas.</p>
+              </div>
+              <div class="ticket-talon"><p class="ticket-precio">3 €</p><p class="ticket-unidad" data-i18n="tk.ind.unidad">por persona</p></div>
+            </div>
+          </li>
+          <li class="ticket-sombra">
+            <div class="ticket ticket--bono">
+              <div class="ticket-cuerpo">
+                <span class="ticket-insignia"><svg aria-hidden="true"><use href="#i-estrella"/></svg><span data-i18n="tk.mejor">Mejor opción</span></span>
+                <h3 class="ticket-titulo" data-i18n="tk.bono">Bono grupal / familiar</h3>
+                <p class="ticket-detalle" data-i18n-html="tk.bono.det">5 entradas por 12 €. <strong>Ahorro de 3 €.</strong></p>
+              </div>
+              <div class="ticket-talon"><p class="ticket-precio">12 €</p><p class="ticket-unidad" data-i18n="tk.bono.unidad">5 entradas</p></div>
+            </div>
+          </li>
+        </ul>
+        <!-- REEMPLAZAR: el enlace de compra se configura en CONFIG.urlTaquilla (script del final) -->
+        <a href="#entradas" class="btn btn-primario btn-xl mt-8 w-full sm:w-auto" data-taquilla><svg aria-hidden="true"><use href="#i-entrada"/></svg><span data-i18n="tk.cta">Comprar entradas ahora</span></a>
+        <p class="mt-3 text-[.92rem] text-noche/70" data-i18n="tk.cta.nota">Se reserva por día y franja de 30 minutos.</p>
+      </div>
+
+      <!-- Columna 2: información práctica -->
+      <div class="revelar" style="--d:.1s">
+        <div class="info-familias">
+          <h3 class="font-display text-[1.6rem] font-medium leading-tight" data-i18n="info.titulo">Información importante antes de venir</h3>
+          <ul class="mt-7 grid gap-6">
+            <li class="info-item">
+              <span class="info-icono" aria-hidden="true"><svg><use href="#i-calendario"/></svg></span>
+              <div><p class="info-titulo" data-i18n="info.turnos.t">Turnos organizados</p><p class="info-texto" data-i18n="info.turnos.d">Las entradas se reservan por día y franja de 30 minutos (ej. 16:30 a 17:00 h). Acceso en grupos de 10 personas (máximo 60 visitantes por turno).</p></div>
+            </li>
+            <li class="info-item">
+              <span class="info-icono" aria-hidden="true"><svg><use href="#i-reloj"/></svg></span>
+              <div><p class="info-titulo" data-i18n="info.punt.t">Puntualidad</p><p class="info-texto" data-i18n="info.punt.d">Se puede acceder al recinto de Ikust Alaia 10 minutos antes de la hora indicada.</p></div>
+            </li>
+            <li class="info-item">
+              <span class="info-icono" aria-hidden="true"><svg><use href="#i-puerta"/></svg></span>
+              <div><p class="info-titulo" data-i18n="info.acceso.t">Acceso</p><p class="info-texto" data-i18n="info.acceso.d">Por la puerta principal situada en la Calle Mayor (Irun).</p></div>
+            </li>
+            <li class="info-item">
+              <span class="info-icono" aria-hidden="true"><svg><use href="#i-grupo"/></svg></span>
+              <div>
+                <p class="info-titulo" data-i18n="info.norm.t">Normativa</p>
+                <ul class="info-lista">
+                  <li data-i18n="info.norm.1">Todas las personas asistentes necesitan entrada.</li>
+                  <li data-i18n="info.norm.2">Los menores de 12 años deben acudir acompañados de al menos una persona adulta.</li>
+                  <li data-i18n="info.norm.3">Espectáculo bilingüe (euskera y castellano).</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ I · UBICACIÓN ═══════════ -->
+<section id="ubicacion" class="seccion noche-cielo" aria-labelledby="titulo-ubicacion">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="ubicacion-tarjeta revelar">
+      <div class="ubicacion-texto">
+        <p class="text-[.9rem] font-semibold text-oro" data-i18n="loc.etiqueta">Dónde estamos</p>
+        <h2 id="titulo-ubicacion" class="titulo-seccion mt-2" data-i18n="loc.titulo">Palacio Ikust Alaia</h2>
+        <p class="ubicacion-direccion"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="loc.direccion">Entrada por Calle Mayor, Irun</span></p>
+        <p class="texto-seccion mt-4" data-i18n="loc.texto">Se entra por la puerta principal de la Calle Mayor. Podéis acceder al recinto 10 minutos antes de vuestro turno.</p>
+        <a class="btn btn-oro btn-lg mt-8" href="https://www.google.com/maps/search/?api=1&amp;query=Ikust%20Alaia%2C%20Irun" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mapa"/></svg><span data-i18n="loc.boton">Cómo llegar en Google Maps</span><span class="sr-only" data-i18n="nueva.pestana">(se abre en una pestaña nueva)</span></a>
+      </div>
+      <div class="ubicacion-arte" aria-hidden="true">
+        <!-- Ilustración: la puerta principal en la Calle Mayor (Kale Nagusia) -->
+        <svg viewBox="0 0 320 360" class="block h-auto w-full" focusable="false">
+          <defs>
+            <linearGradient id="p-muro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A4A38" stop-opacity="0"/><stop offset=".22" stop-color="#1A4A38"/><stop offset="1" stop-color="#174433"/></linearGradient>
+            <linearGradient id="p-madera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A61F28"/><stop offset="1" stop-color="#6F1219"/></linearGradient>
+            <radialGradient id="p-halo" cx="262" cy="122" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E5B85C" stop-opacity=".45"/><stop offset="1" stop-color="#E5B85C" stop-opacity="0"/></radialGradient>
+            <linearGradient id="p-luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset="1" stop-color="#E5B85C"/></linearGradient>
+          </defs>
+          <path d="M0 30h320v320H0z" fill="url(#p-muro)"/>
+          <path d="M0 100h320M0 132h320M0 164h320M0 196h320M0 228h320M0 260h320M0 292h320M0 324h320" stroke="#133D2E" stroke-width="2"/>
+          <rect width="320" height="360" fill="url(#p-halo)"/>
+          <path d="M62 346V172a98 98 0 0 1 196 0v174z" fill="#245A43"/>
+          <path d="M86.1 141.4 69.5 134.5M103.4 115.4 90.7 102.7M129.4 98.1 122.5 81.5M160 92V74M190.6 98.1l6.9-16.6M216.6 115.4l12.7-12.7M233.9 141.4l16.6-6.9M62 210h18M240 210h18M62 250h18M240 250h18M62 290h18M240 290h18" stroke="#1A4A38" stroke-width="2"/>
+          <path d="M80 346V172a80 80 0 0 1 160 0v174z" fill="url(#p-madera)"/>
+          <path d="M100 172a60 60 0 0 1 120 0z" fill="url(#p-luz)" opacity=".92"/>
+          <path d="M100 172a60 60 0 0 1 120 0M160 172l-52-30M160 172l-30-52M160 172v-60M160 172l30-52M160 172l52-30" fill="none" stroke="#6F1219" stroke-width="3"/>
+          <path d="M84 174h152" stroke="#5A0D13" stroke-width="4"/>
+          <path d="M160 176v170" stroke="#4E0A10" stroke-width="3"/>
+          <g fill="none" stroke="#E5B85C" stroke-opacity=".35" stroke-width="2"><rect x="96" y="196" width="50" height="62" rx="4"/><rect x="174" y="196" width="50" height="62" rx="4"/><rect x="96" y="276" width="50" height="58" rx="4"/><rect x="174" y="276" width="50" height="58" rx="4"/></g>
+          <g fill="none" stroke="#E5B85C" stroke-width="2.5"><circle cx="148" cy="267" r="5.5"/><circle cx="172" cy="267" r="5.5"/></g>
+          <circle cx="160" cy="226" r="19" fill="none" stroke="#1F5A3F" stroke-width="10"/>
+          <g fill="#D9434B"><circle cx="148" cy="214" r="2.6"/><circle cx="173" cy="219" r="2.6"/><circle cx="167" cy="210" r="2.2"/><circle cx="145" cy="232" r="2.2"/></g>
+          <path d="M150 244l10-6 10 6M160 238v12" fill="none" stroke="#B8222C" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M262 92v12" stroke="#06180F" stroke-width="3"/>
+          <path d="M248 104h28l-14-10z" fill="#06180F"/>
+          <path d="M251 104h22l-4 36h-14z" fill="#06180F"/>
+          <rect x="256" y="109" width="12" height="26" fill="url(#p-luz)"/>
+          <rect x="15" y="110" width="44" height="30" rx="3" fill="#FAF5EB"/>
+          <rect x="18" y="113" width="38" height="24" rx="2" fill="none" stroke="#0B281E" stroke-width="1"/>
+          <text x="37" y="123.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0B281E" font-family="Plus Jakarta Sans, system-ui, sans-serif">Kale</text>
+          <text x="37" y="132.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0B281E" font-family="Plus Jakarta Sans, system-ui, sans-serif">Nagusia</text>
+          <rect x="56" y="340" width="208" height="10" fill="#0E2F23"/>
+          <path d="M0 350c70-9 130-11 160-9s100 2 160 9v10H0z" fill="#DCE6E1"/>
+          <g transform="translate(160 30)"><path d="M0 30C-11 17-17 10-17 0a17 17 0 0 1 34 0c0 10-6 17-17 30z" fill="#E5B85C"/><circle r="6.5" fill="#0B281E"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ PIE DE PÁGINA ═══════════ -->
+<footer class="pie">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3 lg:px-12">
+    <div>
+      <a href="#inicio" class="inline-flex items-center gap-2.5">
+        <svg class="size-8 text-oro" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="logo-texto text-[1.25rem]">Gabonetako Etxea <span class="text-oro">· Irun</span></span>
+      </a>
+      <p class="mt-3 max-w-xs text-[.95rem] leading-relaxed text-papel/65" data-i18n="pie.lema">La Casa de la Navidad de Irun. Del 5 de diciembre de 2026 al 3 de enero de 2027.</p>
+    </div>
+    <div>
+      <p class="pie-titulo" data-i18n="pie.organiza">Organiza</p>
+      <!-- REEMPLAZAR: logotipo oficial del Ayuntamiento de Irun (SVG o PNG) en lugar de este texto -->
+      <p class="mt-2 font-display text-[1.35rem] leading-snug">Irungo Udala<br><span class="text-papel/70">Ayuntamiento de Irun</span></p>
+    </div>
+    <nav aria-label="Tu visita" data-i18n-attr="aria-label:pie.visita">
+      <p class="pie-titulo" data-i18n="pie.visita">Tu visita</p>
+      <ul class="mt-2 grid gap-1.5 text-[.95rem] text-papel/75">
+        <li><a href="#experiencia" data-i18n="nav.experiencia">La Experiencia</a></li>
+        <li><a href="#mundos" data-i18n="nav.mundos">Los Mundos</a></li>
+        <li><a href="#personajes" data-i18n="nav.personajes">Personajes</a></li>
+        <li><a href="#horarios" data-i18n="nav.horarios">Horarios</a></li>
+        <li><a href="#entradas" data-i18n="nav.entradas">Entradas</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-oro/15">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-[.82rem] text-papel/55 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+      <p data-i18n="pie.copy">© 2026 Ayuntamiento de Irun – Irungo Udala</p>
+      <!-- REEMPLAZAR: enlaces legales del Ayuntamiento -->
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        <li><a href="#" data-i18n="pie.aviso">Aviso legal</a></li>
+        <li><a href="#" data-i18n="pie.privacidad">Privacidad</a></li>
+        <li><a href="#" data-i18n="pie.accesibilidad">Accesibilidad</a></li>
+        <li><a href="#" data-i18n="pie.cookies">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════ Controles flotantes ═══════════ -->
+<button type="button" id="btn-nieve" class="btn-nieve" aria-pressed="true" aria-label="Pausar nieve" title="Pausar nieve"><svg aria-hidden="true"><use href="#i-copo"/></svg></button>
+
+<div id="barra-movil" class="barra-movil lg:hidden" inert>
+  <div class="mx-auto flex max-w-xl items-center justify-between gap-4">
+    <p class="min-w-0 leading-tight"><span class="block font-display text-[1.15rem]" data-i18n="barra.desde">Desde 3 €</span><span class="block text-[.78rem] text-papel/65" data-i18n="barra.bono">Bono familiar: 5 entradas por 12 €</span></p>
+    <a href="#entradas" class="btn btn-primario btn-sm shrink-0" data-i18n="barra.cta">Reservar entradas</a>
+  </div>
+</div>
+
+<div id="visor" class="visor" role="dialog" aria-modal="true" aria-label="Galería de fotos" data-i18n-attr="aria-label:visor.aria" hidden>
+  <div class="visor-fondo" data-cerrar></div>
+  <figure class="visor-figura">
+    <div id="visor-media" class="visor-media"></div>
+    <figcaption class="visor-pie"><span id="visor-pie"></span><span id="visor-contador" class="visor-contador"></span></figcaption>
+  </figure>
+  <button type="button" class="visor-btn visor-cerrar" data-cerrar aria-label="Cerrar" data-i18n-attr="aria-label:visor.cerrar"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  <button type="button" class="visor-btn visor-ant" aria-label="Foto anterior" data-i18n-attr="aria-label:visor.anterior"><svg aria-hidden="true"><use href="#i-izq"/></svg></button>
+  <button type="button" class="visor-btn visor-sig" aria-label="Foto siguiente" data-i18n-attr="aria-label:visor.siguiente"><svg aria-hidden="true"><use href="#i-der"/></svg></button>
+</div>
+
+<p id="aviso-vivo" class="sr-only" aria-live="polite"></p>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ══════════════════════════════════════════════════════════════════
+     1 · CONFIGURACIÓN EDITABLE
+     ══════════════════════════════════════════════════════════════════ */
+  const CONFIG = {
+    // REEMPLAZAR: URL de la taquilla online. Vacía = los botones de compra llevan a la sección #entradas.
+    urlTaquilla: '',
+    horarioHabitual: ['16:30', '19:30'],
+    horarioEspecial: ['11:30', '13:30'],            // mañanas del 24 y el 31 de diciembre
+    diasAbiertos: [
+      '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-12', '2026-12-13', '2026-12-19', '2026-12-20', '2026-12-22',
+      '2026-12-24', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31',
+      '2027-01-02', '2027-01-03'
+    ],
+    diasEspeciales: ['2026-12-24', '2026-12-31'],
+    diasCerrados: ['2026-12-25'],                   // se dibujan con las contraventanas cerradas
+    calendarioDesde: '2026-11-30',                  // lunes con el que empieza la cuadrícula
+    calendarioHasta: '2027-01-03'
+  };
+
+  /* ══════════════════════════════════════════════════════════════════
+     2 · TEXTOS (ES / EU)
+     El castellano se lee del propio HTML; aquí solo van los textos que
+     genera el script. PENDIENTE: revisión del euskera por un traductor.
+     ══════════════════════════════════════════════════════════════════ */
+  const TEXTOS = {
+    es: {
+      'titulo': 'Gabonetako Etxea · La Casa de la Navidad de Irun',
+      'menu.abrir': 'Abrir menú',
+      'menu.cerrar': 'Cerrar menú',
+      'nieve.pausar': 'Pausar nieve',
+      'nieve.activar': 'Activar nieve',
+      'estado.faltan': 'Faltan {n} días para abrir las puertas',
+      'estado.manana': 'Mañana abrimos las puertas',
+      'estado.hoy': 'Hoy abrimos de {desde} a {hasta}',
+      'estado.ahora': 'Abierto ahora, hasta las {hasta}',
+      'estado.proxima': 'Próxima apertura: {fecha}, a las {desde}',
+      'estado.fin': '¡Gracias por vivir la magia! Hasta la próxima Navidad.',
+      'cal.dia.etiqueta': 'Día seleccionado',
+      'cal.dia.tarde': 'Abierto de {desde} a {hasta}',
+      'cal.dia.manana': 'Horario especial de mañana, de {desde} a {hasta}',
+      'cal.dia.detalle': 'Entradas por franjas de 30 minutos, en grupos de 10 personas.',
+      'cal.dia.pasado': 'Este día ya ha pasado.',
+      'cal.dia.cta': 'Reservar entradas',
+      'cal.aria.tarde': '{fecha}: abierto de {desde} a {hasta}',
+      'cal.aria.manana': '{fecha}: horario especial de mañana, de {desde} a {hasta}',
+      'cal.aria.hoy': ' (hoy)',
+      'cal.fin': 'La temporada ha terminado. ¡Hasta la próxima Navidad!',
+      'pp.sellar': 'Sellar la sala {n}: {sala}',
+      'pp.sellada': 'Sala {n} sellada: {sala}',
+      'pp.aviso': 'Sala {n} sellada. Llevas {k} de 4.',
+      'pp.contador': '{k} de 4 sellos',
+      'pp.fin': '¡Pasaporte completo!',
+      'pp.fin.nombre': '¡Pasaporte completo, {nombre}!',
+      'visor.contador': '{i} de {n}'
+    },
+    eu: {
+      'titulo': 'Gabonetako Etxea · Irungo Gabonak 2026',
+      'salto': 'Joan edukira',
+      'nav.aria': 'Nabigazio nagusia',
+      'logo.aria': 'Gabonetako Etxea · Irun, joan hasierara',
+      'nav.experiencia': 'Esperientzia',
+      'nav.mundos': 'Munduak',
+      'nav.personajes': 'Pertsonaiak',
+      'nav.horarios': 'Ordutegiak',
+      'nav.entradas': 'Sarrerak',
+      'nav.cta': 'Erosi sarrerak',
+      'menu.abrir': 'Ireki menua',
+      'menu.cerrar': 'Itxi menua',
+      'hero.foto.alt': 'Ikust Alaia jauregiaren fatxada, Gabonetarako argiztatua',
+      'hero.insignia': 'Irungo 2026ko Gabonetako berritasun handia',
+      'hero.lema': 'Gabonetako magia jaiotzen den lekua',
+      'hero.texto': 'Murgildu Gabonetako gela sekretuetan barrena egiten den ibilbide antzeztu eta elebidun batean, Ikust Alaia jauregian. <strong>2026ko abenduaren 5etik 2027ko urtarrilaren 3ra.</strong>',
+      'hero.cta1': 'Erreserbatu sarrerak (3 €-tik aurrera)',
+      'hero.cta2': 'Ikusi ordutegiak eta ibilbidea',
+      'exp.titulo': 'Bidaia interaktiboa, zure Pasaporte Magikoarekin',
+      'exp.texto': 'Gabonetako Etxeko ateak zeharkatzean, haur bakoitzak pasaporte berezi bat jasoko du, eta gela bakoitzean zigilatu beharko du, ibilbidean aurrera egin eta abentura gainditu ahala.',
+      'exp.pista': 'Probatu: ukitu lau zigiluak.',
+      'pp.aria': 'Pasaporte Magiko interaktiboa',
+      'pp.titulo': 'Pasaporte Magikoa',
+      'pp.viajero': 'Bidaiaria',
+      'pp.nombre.ph': 'Idatzi zure izena',
+      'pp.expedido': 'Jaulkipen-lekua',
+      'pp.valido': 'Baliozkoa',
+      'pp.numero': 'Zk.',
+      'pp.conseguidos': 'Lortutako zigiluak',
+      'pp.sellos': 'Gelen zigiluak',
+      'sala.1': '1. gela', 'sala.2': '2. gela', 'sala.3': '3. gela', 'sala.4': '4. gela',
+      'pp.s1': 'Jostailuen Fabrika',
+      'pp.s2': 'Olentzero eta Mari Domingi',
+      'pp.s3': 'Errege Magoen Kanpamentua',
+      'pp.s4': 'Ametsen Mundua',
+      'st.1': '1. GELA ★ GABONETAKO ETXEA ★ IRUN 2026 ★',
+      'st.2': '2. GELA ★ GABONETAKO ETXEA ★ IRUN 2026 ★',
+      'st.3': '3. GELA ★ GABONETAKO ETXEA ★ IRUN 2026 ★',
+      'st.4': '4. GELA ★ GABONETAKO ETXEA ★ IRUN 2026 ★',
+      'pp.reiniciar': 'Hasi berriro',
+      'pp.fin.texto': 'Horrela geratuko da Ikust Alaiako ibilbidea amaitzean.',
+      'pp.fin.cta': 'Erreserbatu sarrerak',
+      'pp.sellar': 'Zigilatu {n}. gela: {sala}',
+      'pp.sellada': '{n}. gela zigilatuta: {sala}',
+      'pp.aviso': '{n}. gela zigilatuta. {k}/4 dituzu.',
+      'pp.contador': '{k}/4 zigilu',
+      'pp.fin': 'Pasaportea osatuta!',
+      'pp.fin.nombre': 'Pasaportea osatuta, {nombre}!',
+      'mundos.titulo': 'Ibilbideko 4 munduak',
+      'mundos.texto': 'Lau gela tematiko, bata bestearen atzetik, ipuin bateko orrialdeak bezala.',
+      'sala1.alt': 'Jostailuen Fabrika gela',
+      'sala1.titulo': 'Jostailuen Fabrika',
+      'sala1.texto': 'Ezagutu gehien itxaroten diren opariei bizia ematen dieten engranaje, tailer eta sekretuak.',
+      'sala2.alt': 'Olentzero eta Mari Domingiren Mundua gela',
+      'sala2.titulo': 'Olentzero eta Mari Domingiren Mundua',
+      'sala2.texto': 'Tradizioz, etxeko berotasunez eta euskal magiaz betetako txokoa, gure Gabonetako protagonistekin batera.',
+      'sala3.alt': 'Errege Magoen Kanpamentua gela',
+      'sala3.titulo': 'Errege Magoen Kanpamentua',
+      'sala3.texto': 'Bisitatu Ekialdetik iritsitako errege-kanpamentua, azken orduko gutunak eta desioak prestatzen diren lekua.',
+      'sala4.alt': 'Ametsen Mundua gela',
+      'sala4.titulo': 'Ametsen Mundua',
+      'sala4.texto': 'Izarrez inguratutako gune sentsoriala, txikienen fantasia eta ilusioa egia bihurtzen diren lekua.',
+      'pj.titulo': 'Lagunduko dizuten pertsonaiak',
+      'pj.texto': 'Aktore-talde hurbil batek gidatuko ditu familiak bisita osoan zehar, euskaraz eta gaztelaniaz.',
+      'pj.gabon': 'Etxeko jabe maitagarria.',
+      'pj.jolas': 'Jolasaren eta ustekabeen maisua.',
+      'pj.galtzagorri': 'Bihurria, azkarra eta beti laguntzeko prest.',
+      'pj.izartxo': 'Argiaren eta izarren zaindaria.',
+      'pj.amets': 'Ametsen munduko gidaria.',
+      'pj.deslizar': 'Irristatu bostak ezagutzeko.',
+      'gal.titulo': 'Horrela bizi da magia barrutik',
+      'gal.texto': 'Ukitu edozein argazki handiago ikusteko.',
+      'gal.1': 'Jostailuak jaiotzen diren tailerrak',
+      'gal.2': 'Olentzeroren suaren epelean',
+      'gal.3': 'Errege Magoentzako gutunak',
+      'gal.4': 'Izarrez betetako zeru azpian',
+      'gal.5': 'Zigiluz zigilu, gelaz gela',
+      'gal.6': 'Magia, familian',
+      'hor.titulo': 'Egutegia eta bisita-ordutegiak',
+      'hor.texto': 'Leiho piztuek adierazten dituzte etxeak ateak irekitzen dituen egunak. Ukitu bat haren ordutegia ikusteko.',
+      'cal.titulo': '2026ko abendua – 2027ko urtarrila',
+      'cal.aria': 'Irekiera-egutegia',
+      'cal.ley.tarde': 'Arratsaldez (16:30–19:30)',
+      'cal.ley.manana': 'Goizez (11:30–13:30)',
+      'cal.ley.cerrado': 'Itxita',
+      'cal.ley.hoy': 'Gaur',
+      'hor.habitual': 'Ohiko ordutegia',
+      'hor.habitual.nota': 'Irekiera-egun guztietan, abenduaren 24an eta 31n izan ezik.',
+      'hor.especial': 'Ordutegi berezia',
+      'hor.especial.nota': 'Abenduaren 24an eta 31n, goizez.',
+      'dias.dic': 'Irekiera-egunak 2026ko abenduan',
+      'dias.puente': 'Zubia eta asteburuak',
+      'dias.c1': '5, 6 eta 7', 'dias.c2': '12 eta 13', 'dias.c3': '19 eta 20', 'dias.c4': '22',
+      'dias.vacaciones': 'Gabonetako oporrak',
+      'dias.vacaciones.texto': 'Abenduaren 24tik 31ra <span class="dias-excepto">(abenduaren 25ean izan ezik, itxita)</span>',
+      'dias.ene': 'Irekiera-egunak 2027ko urtarrilean',
+      'dias.ene.chip': '2 eta 3',
+      'estado.faltan': '{n} egun falta dira ateak irekitzeko',
+      'estado.manana': 'Bihar irekiko ditugu ateak',
+      'estado.hoy': 'Gaur irekiko dugu, {desde}etatik {hasta}etara',
+      'estado.ahora': 'Orain irekita, {hasta}ak arte',
+      'estado.proxima': 'Hurrengo irekiera: {fecha}, {desde}etatik aurrera',
+      'estado.fin': 'Eskerrik asko magia gurekin bizitzeagatik! Hurrengo Gabonetan arte.',
+      'cal.dia.etiqueta': 'Hautatutako eguna',
+      'cal.dia.tarde': 'Irekita, {desde}etatik {hasta}etara',
+      'cal.dia.manana': 'Goizeko ordutegi berezia, {desde}etatik {hasta}etara',
+      'cal.dia.detalle': 'Sarrerak 30 minutuko txandatan, 10 laguneko taldeetan.',
+      'cal.dia.pasado': 'Egun hau dagoeneko igaro da.',
+      'cal.dia.cta': 'Erreserbatu sarrerak',
+      'cal.aria.tarde': '{fecha}: irekita, {desde}etatik {hasta}etara',
+      'cal.aria.manana': '{fecha}: goizeko ordutegi berezia, {desde}etatik {hasta}etara',
+      'cal.aria.hoy': ' (gaur)',
+      'cal.fin': 'Denboraldia amaitu da. Hurrengo Gabonetan arte!',
+      'tk.titulo': 'Sarrerak, prezioak eta familientzako gida praktikoa',
+      'tk.ind': 'Banakako sarrera',
+      'tk.ind.det': 'Bertaratzen den pertsona bakoitzak berea behar du, helduek ere bai.',
+      'tk.ind.unidad': 'pertsonako',
+      'tk.mejor': 'Aukerarik onena',
+      'tk.bono': 'Talde- edo familia-bonua',
+      'tk.bono.det': '5 sarrera 12 €-tan. <strong>3 €-ko aurrezpena.</strong>',
+      'tk.bono.unidad': '5 sarrera',
+      'tk.cta': 'Erosi sarrerak orain',
+      'tk.cta.nota': 'Egunaren eta 30 minutuko txandaren arabera erreserbatzen da.',
+      'info.titulo': 'Etorri aurretik jakin beharrekoak',
+      'info.turnos.t': 'Txanda antolatuak',
+      'info.turnos.d': 'Sarrerak egunaren eta 30 minutuko txandaren arabera erreserbatzen dira (adib. 16:30etatik 17:00etara). Sarrera 10 laguneko taldeetan egiten da (gehienez 60 bisitari txanda bakoitzeko).',
+      'info.punt.t': 'Puntualtasuna',
+      'info.punt.d': 'Ikust Alaiako barrutira adierazitako ordua baino 10 minutu lehenago sar daiteke.',
+      'info.acceso.t': 'Sarbidea',
+      'info.acceso.d': 'Kale Nagusian dagoen ate nagusitik (Irun).',
+      'info.norm.t': 'Arauak',
+      'info.norm.1': 'Bertaratzen diren pertsona guztiek sarrera behar dute.',
+      'info.norm.2': '12 urtetik beherakoek gutxienez heldu batek lagunduta etorri behar dute.',
+      'info.norm.3': 'Ikuskizun elebiduna (euskaraz eta gaztelaniaz).',
+      'loc.etiqueta': 'Non gaude',
+      'loc.titulo': 'Ikust Alaia jauregia',
+      'loc.direccion': 'Sarrera Kale Nagusitik, Irun',
+      'loc.texto': 'Kale Nagusiko ate nagusitik sartzen da. Zuen txanda baino 10 minutu lehenago sar zaitezkete barrutira.',
+      'loc.boton': 'Nola iritsi Google Maps-en',
+      'nueva.pestana': '(fitxa berrian irekitzen da)',
+      'pie.lema': 'Irungo Gabonetako Etxea. 2026ko abenduaren 5etik 2027ko urtarrilaren 3ra.',
+      'pie.organiza': 'Antolatzailea',
+      'pie.visita': 'Zure bisita',
+      'pie.copy': '© 2026 Irungo Udala – Ayuntamiento de Irun',
+      'pie.aviso': 'Lege-oharra',
+      'pie.privacidad': 'Pribatutasuna',
+      'pie.accesibilidad': 'Irisgarritasuna',
+      'pie.cookies': 'Cookieak',
+      'barra.desde': '3 €-tik aurrera',
+      'barra.bono': 'Familia-bonua: 5 sarrera 12 €-tan',
+      'barra.cta': 'Erreserbatu sarrerak',
+      'visor.aria': 'Argazki-galeria',
+      'visor.cerrar': 'Itxi',
+      'visor.anterior': 'Aurreko argazkia',
+      'visor.siguiente': 'Hurrengo argazkia',
+      'visor.contador': '{i} / {n}',
+      'nieve.pausar': 'Gelditu elurra',
+      'nieve.activar': 'Aktibatu elurra'
+    }
+  };
+
+  const SEMANA = {
+    es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+    eu: ['igandea', 'astelehena', 'asteartea', 'asteazkena', 'osteguna', 'ostirala', 'larunbata']
+  };
+  const SEMANA_CORTA = { es: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], eu: ['Al', 'Ar', 'Az', 'Og', 'Or', 'Lr', 'Ig'] };
+  const MESES = {
+    es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    eu: ['urtarrila', 'otsaila', 'martxoa', 'apirila', 'maiatza', 'ekaina', 'uztaila', 'abuztua', 'iraila', 'urria', 'azaroa', 'abendua']
+  };
+  const MES_CORTO = {
+    es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+    eu: ['urt', 'ots', 'mar', 'api', 'mai', 'eka', 'uzt', 'abu', 'ira', 'urr', 'aza', 'abe']
+  };
+
+  /* ══════════════════════════════════════════════════════════════════
+     3 · UTILIDADES
+     ══════════════════════════════════════════════════════════════════ */
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const almacen = {
+    get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento disponible */ } }
+  };
+  const estado = { idioma: 'es' };
+  const escuchas = [];   // funciones que se vuelven a pintar al cambiar de idioma
+
+  function t(clave, vars) {
+    let txt = TEXTOS[estado.idioma][clave];
+    if (txt == null) txt = TEXTOS.es[clave];
+    if (txt == null) return clave;
+    return vars ? txt.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m)) : txt;
+  }
+  function anunciar(mensaje) {
+    const el = $('#aviso-vivo');
+    if (!el) return;
+    el.textContent = '';
+    window.setTimeout(() => { el.textContent = mensaje; }, 60);
+  }
+  const isoDe = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const deIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const conHora = (iso, hhmm) => { const [y, m, d] = iso.split('-').map(Number); const [h, mi] = hhmm.split(':').map(Number); return new Date(y, m - 1, d, h, mi); };
+  const mayuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const horarioDe = iso => (CONFIG.diasEspeciales.includes(iso) ? CONFIG.horarioEspecial : CONFIG.horarioHabitual);
+  function fechaLarga(d) {
+    const dia = d.getDate(), mes = MESES[estado.idioma][d.getMonth()], sem = SEMANA[estado.idioma][d.getDay()];
+    return estado.idioma === 'eu' ? `${mes}ren ${dia}a, ${sem}` : `${sem} ${dia} de ${mes}`;
+  }
+  function proximaApertura(ahora) {
+    for (const f of CONFIG.diasAbiertos) {
+      const [desde, hasta] = horarioDe(f);
+      const ini = conHora(f, desde), fin = conHora(f, hasta);
+      if (ahora < fin) return { fecha: f, desde, hasta, ini, fin };
+    }
+    return null;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     4 · IDIOMA (ES / EU)
+     ══════════════════════════════════════════════════════════════════ */
+  $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (!(k in TEXTOS.es)) TEXTOS.es[k] = el.textContent.replace(/\s+/g, ' ').trim(); });
+  $$('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (!(k in TEXTOS.es)) TEXTOS.es[k] = el.innerHTML.replace(/\s+/g, ' ').trim(); });
+  $$('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split('|').forEach(par => {
+    const [attr, k] = par.split(':');
+    if (!(k in TEXTOS.es)) TEXTOS.es[k] = el.getAttribute(attr) || '';
+  }));
+
+  function aplicarIdioma(idioma, guardar) {
+    if (!TEXTOS[idioma]) idioma = 'es';
+    estado.idioma = idioma;
+    document.documentElement.lang = idioma;
+    const dic = TEXTOS[idioma];
+    $$('[data-i18n]').forEach(el => { const v = dic[el.dataset.i18n]; if (v != null) el.textContent = v; });
+    $$('[data-i18n-html]').forEach(el => { const v = dic[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+    $$('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split('|').forEach(par => {
+      const [attr, k] = par.split(':');
+      const v = dic[k];
+      if (v != null) el.setAttribute(attr, v);
+    }));
+    document.title = t('titulo');
+    $$('.idioma-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.idioma === idioma)));
+    escuchas.forEach(fn => fn());
+    if (guardar) almacen.set('ge-idioma', idioma);
+  }
+  $$('.idioma-btn').forEach(b => b.addEventListener('click', () => aplicarIdioma(b.dataset.idioma, true)));
+
+  /* ══════════════════════════════════════════════════════════════════
+     5 · NAVEGACIÓN, TAQUILLA Y FOTOS
+     ══════════════════════════════════════════════════════════════════ */
+  const cabecera = $('#cabecera');
+  const alDesplazar = () => cabecera.classList.toggle('is-scrolled', window.scrollY > 24);
+  alDesplazar();
+  window.addEventListener('scroll', alDesplazar, { passive: true });
+
+  const btnMenu = $('#btn-menu'), menu = $('#menu-movil');
+  function abrirMenu(abrir) {
+    menu.hidden = !abrir;
+    btnMenu.setAttribute('aria-expanded', String(abrir));
+    btnMenu.setAttribute('aria-label', t(abrir ? 'menu.cerrar' : 'menu.abrir'));
+    cabecera.classList.toggle('menu-abierto', abrir);
+  }
+  btnMenu.addEventListener('click', () => abrirMenu(menu.hidden));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) abrirMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { abrirMenu(false); btnMenu.focus(); } });
+  const escritorio = window.matchMedia('(min-width: 1024px)');
+  if (escritorio.addEventListener) escritorio.addEventListener('change', e => { if (e.matches) abrirMenu(false); });
+  escuchas.push(() => btnMenu.setAttribute('aria-label', t(menu.hidden ? 'menu.abrir' : 'menu.cerrar')));
+
+  // Enlace de la barra que corresponde a la sección visible
+  const enlacesNav = $$('.nav-enlace');
+  if ('IntersectionObserver' in window) {
+    const espia = new IntersectionObserver(entradas => entradas.forEach(en => {
+      if (en.isIntersecting) enlacesNav.forEach(a => a.classList.toggle('is-activo', a.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    $$('main > section').forEach(s => espia.observe(s));
+  }
+
+  if (CONFIG.urlTaquilla) {
+    $$('[data-taquilla]').forEach(a => { a.href = CONFIG.urlTaquilla; a.target = '_blank'; a.rel = 'noopener'; });
+  }
+
+  // Fotos que ya habían terminado de cargar (o fallar) antes de este script
+  $$('.ph-img').forEach(img => {
+    if (img.complete && img.currentSrc) {
+      if (img.naturalWidth > 0) img.classList.add('is-loaded');
+      else { img.hidden = true; img.classList.add('is-missing'); }
+    }
+  });
+
+  /* ══════════════════════════════════════════════════════════════════
+     6 · NIEVE (canvas, 3 profundidades, pausa y preferencia guardada)
+     ══════════════════════════════════════════════════════════════════ */
+  (function nieve() {
+    const lienzo = $('#nieve'), btn = $('#btn-nieve');
+    if (!lienzo || !lienzo.getContext) { if (btn) btn.hidden = true; return; }
+    const ctx = lienzo.getContext('2d');
+    const sprite = document.createElement('canvas');
+    let ancho = 0, alto = 0, activa = false, raf = 0, ultimo = 0, viento = 0, reloj = 0;
+    const copos = [];
+
+    // Copo pre-renderizado: núcleo blanco y halo apenas gris para que se intuya también sobre el crema
+    sprite.width = sprite.height = 64;
+    const sc = sprite.getContext('2d');
+    const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(.32, 'rgba(255,255,255,.9)');
+    g.addColorStop(.58, 'rgba(232,240,246,.35)');
+    g.addColorStop(.78, 'rgba(90,110,120,.12)');
+    g.addColorStop(1, 'rgba(90,110,120,0)');
+    sc.fillStyle = g;
+    sc.fillRect(0, 0, 64, 64);
+
+    function nuevo(c, alInicio) {
+      const z = Math.random();                       // 0 = lejos, 1 = cerca
+      c.z = z;
+      c.r = .9 + z * z * 3.4;
+      c.x = Math.random() * ancho;
+      c.y = alInicio ? Math.random() * alto : -12 - Math.random() * 40;
+      c.vy = 14 + z * 46 + Math.random() * 8;
+      c.fase = Math.random() * Math.PI * 2;
+      c.frec = .5 + Math.random() * .9;
+      c.amp = 8 + z * 22;
+      c.alfa = .35 + z * .5;
+      return c;
+    }
+    function medir() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      ancho = window.innerWidth; alto = window.innerHeight;
+      lienzo.width = Math.round(ancho * ratio);
+      lienzo.height = Math.round(alto * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const objetivo = Math.round(Math.min(ancho < 640 ? 70 : 170, (ancho * alto) / 9000));
+      while (copos.length < objetivo) copos.push(nuevo({}, true));
+      copos.length = objetivo;
+    }
+    function cuadro(ahora) {
+      const dt = ultimo ? Math.min(.05, (ahora - ultimo) / 1000) : .016;
+      ultimo = ahora;
+      reloj += dt;
+      viento += ((Math.sin(reloj * .09) * 14 + Math.sin(reloj * .23 + 1) * 6) - viento) * .02;
+      ctx.clearRect(0, 0, ancho, alto);
+      for (const c of copos) {
+        c.fase += c.frec * dt;
+        c.y += c.vy * dt;
+        c.x += (viento * (.35 + c.z) + Math.cos(c.fase) * c.amp * .8) * dt;
+        if (c.y - c.r * 2 > alto) nuevo(c, false);
+        if (c.x < -20) c.x += ancho + 40; else if (c.x > ancho + 20) c.x -= ancho + 40;
+        const d = c.r * 3.2;
+        ctx.globalAlpha = c.alfa;
+        ctx.drawImage(sprite, c.x - d / 2, c.y - d / 2, d, d);
+      }
+      ctx.globalAlpha = 1;
+      raf = window.requestAnimationFrame(cuadro);
+    }
+    const arrancar = () => { if (!raf) { ultimo = 0; raf = window.requestAnimationFrame(cuadro); } };
+    const parar = () => { window.cancelAnimationFrame(raf); raf = 0; };
+    function etiqueta() {
+      const txt = t(activa ? 'nieve.pausar' : 'nieve.activar');
+      btn.setAttribute('aria-label', txt);
+      btn.title = txt;
+    }
+    function activar(si, guardar) {
+      activa = si;
+      lienzo.classList.toggle('is-apagada', !si);
+      btn.classList.toggle('is-apagada', !si);
+      btn.setAttribute('aria-pressed', String(si));
+      etiqueta();
+      if (si && !document.hidden) arrancar();
+      else { parar(); window.setTimeout(() => { if (!activa) ctx.clearRect(0, 0, ancho, alto); }, 900); }
+      if (guardar) almacen.set('ge-nieve', si ? '1' : '0');
+    }
+
+    medir();
+    let espera = 0;
+    window.addEventListener('resize', () => { window.clearTimeout(espera); espera = window.setTimeout(medir, 150); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) parar(); else if (activa) arrancar(); });
+    btn.addEventListener('click', () => activar(!activa, true));
+    const preferencia = almacen.get('ge-nieve');
+    activar(preferencia ? preferencia === '1' : !reducido.matches, false);
+    escuchas.push(etiqueta);
+  })();
+
+  /* ══════════════════════════════════════════════════════════════════
+     7 · APARICIÓN AL HACER SCROLL Y BRILLO QUE SIGUE AL CURSOR
+     ══════════════════════════════════════════════════════════════════ */
+  const revelables = $$('.revelar');
+  if ('IntersectionObserver' in window && !reducido.matches) {
+    const io = new IntersectionObserver(entradas => entradas.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    revelables.forEach(el => io.observe(el));
+  } else {
+    revelables.forEach(el => el.classList.add('is-visible'));
+  }
+
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', e => {
+      const el = e.target.closest ? e.target.closest('.brillo') : null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     8 · HERO: estado de apertura y encuadre de la ilustración
+     ══════════════════════════════════════════════════════════════════ */
+  function pintarEstado() {
+    const el = $('#estado-apertura');
+    if (!el) return;
+    const ahora = new Date(), p = proximaApertura(ahora);
+    let txt;
+    if (!p) txt = t('estado.fin');
+    else if (ahora >= p.ini) txt = t('estado.ahora', { hasta: p.hasta });
+    else {
+      const hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+      const dias = Math.round((deIso(p.fecha) - hoy) / 864e5);
+      const esPrimero = p.fecha === CONFIG.diasAbiertos[0];
+      if (dias === 0) txt = t('estado.hoy', { desde: p.desde, hasta: p.hasta });
+      else if (esPrimero && dias === 1) txt = t('estado.manana');
+      else if (esPrimero) txt = t('estado.faltan', { n: dias });
+      else txt = t('estado.proxima', { fecha: fechaLarga(deIso(p.fecha)), desde: p.desde });
+    }
+    el.textContent = txt;
+    el.hidden = false;
+  }
+  pintarEstado();
+  escuchas.push(pintarEstado);
+
+  // Mantiene la casa ilustrada a la vista en cualquier proporción de pantalla
+  const arte = $('#arte-hero');
+  function encuadrarArte() {
+    if (!arte) return;
+    const r = arte.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const a = r.width / r.height, W = 1600, H = 1000, FOCO = 1100;
+    if (a >= W / H) {
+      arte.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      arte.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    } else if (a >= .9) {
+      const vw = H * a, x = Math.max(0, Math.min(W - vw, FOCO - vw / 2));
+      arte.setAttribute('viewBox', `${x.toFixed(1)} 0 ${vw.toFixed(1)} ${H}`);
+      arte.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    } else {
+      arte.setAttribute('viewBox', `${FOCO - 360} 0 720 ${H}`);
+      arte.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+    }
+  }
+  encuadrarArte();
+  window.addEventListener('resize', encuadrarArte);
+
+  /* ══════════════════════════════════════════════════════════════════
+     9 · PASAPORTE MÁGICO
+     ══════════════════════════════════════════════════════════════════ */
+  (function pasaporte() {
+    const raiz = $('#pasaporte');
+    if (!raiz) return;
+    const huecos = $$('.hueco-sello', raiz), estrellas = $$('.pp-estrellas li', raiz);
+    const fin = $('#pasaporte-fin'), finTitulo = $('#pp-fin-titulo'), btnReiniciar = $('#btn-reiniciar');
+    const contador = $('#pp-contador'), nombre = $('#nombre-viajero');
+    const sellados = new Set();
+    $('#pp-numero').textContent = 'GE-2026-' + String(Math.floor(1000 + Math.random() * 9000));
+    huecos[0].classList.add('invita');
+
+    const nombreSala = h => $('.hueco-nombre', h).textContent;
+    function actualizar() {
+      huecos.forEach(h => {
+        const n = h.dataset.sala;
+        h.setAttribute('aria-label', t(sellados.has(n) ? 'pp.sellada' : 'pp.sellar', { n, sala: nombreSala(h) }));
+      });
+      contador.textContent = t('pp.contador', { k: sellados.size });
+      const completo = sellados.size === huecos.length;
+      fin.hidden = !completo;
+      if (completo) {
+        const nom = nombre.value.trim();
+        finTitulo.textContent = nom ? t('pp.fin.nombre', { nombre: nom }) : t('pp.fin');
+      }
+    }
+    function chispas(h, cantidad) {
+      if (reducido.matches) return;
+      const rp = raiz.getBoundingClientRect(), rh = h.getBoundingClientRect();
+      const cx = rh.left + rh.width / 2 - rp.left, cy = rh.top + rh.height / 2 - rp.top;
+      for (let i = 0; i < cantidad; i++) {
+        const s = document.createElement('span');
+        const ang = (Math.PI * 2 * i) / cantidad + Math.random() * .6, dist = 46 + Math.random() * 54;
+        s.className = 'chispa';
+        s.style.left = `${cx}px`;
+        s.style.top = `${cy}px`;
+        s.style.setProperty('--dx', `${(Math.cos(ang) * dist).toFixed(1)}px`);
+        s.style.setProperty('--dy', `${(Math.sin(ang) * dist).toFixed(1)}px`);
+        s.style.animationDelay = `${(Math.random() * .12).toFixed(2)}s`;
+        s.addEventListener('animationend', () => s.remove());
+        raiz.appendChild(s);
+      }
+    }
+    function sellar(h) {
+      const n = h.dataset.sala;
+      if (sellados.has(n)) return;
+      sellados.add(n);
+      h.style.setProperty('--giro', `${(Math.random() * 22 - 11).toFixed(1)}deg`);
+      h.classList.add('is-sellado');
+      h.setAttribute('aria-pressed', 'true');
+      huecos.forEach(x => x.classList.remove('invita'));
+      estrellas.forEach((e, i) => e.classList.toggle('is-on', i < sellados.size));
+      raiz.classList.remove('golpe'); void raiz.offsetWidth; raiz.classList.add('golpe');
+      chispas(h, 10);
+      btnReiniciar.hidden = false;
+      actualizar();
+      anunciar(t('pp.aviso', { n, k: sellados.size }));
+      if (sellados.size === huecos.length) window.setTimeout(() => huecos.forEach(x => chispas(x, 8)), 380);
+    }
+    function reiniciar() {
+      sellados.clear();
+      huecos.forEach(h => { h.classList.remove('is-sellado'); h.setAttribute('aria-pressed', 'false'); });
+      estrellas.forEach(e => e.classList.remove('is-on'));
+      huecos[0].classList.add('invita');
+      btnReiniciar.hidden = true;
+      actualizar();
+      huecos[0].focus();
+    }
+    huecos.forEach(h => h.addEventListener('click', () => sellar(h)));
+    btnReiniciar.addEventListener('click', reiniciar);
+    nombre.addEventListener('input', actualizar);
+    actualizar();
+    escuchas.push(actualizar);
+  })();
+
+  /* ══════════════════════════════════════════════════════════════════
+     10 · CALENDARIO (ventanas encendidas) Y PANEL DEL DÍA
+     ══════════════════════════════════════════════════════════════════ */
+  (function calendario() {
+    const lista = $('#calendario'), cabeza = $('#cal-semana'), panel = $('#panel-dia');
+    if (!lista || !panel) return;
+    const abiertos = new Set(CONFIG.diasAbiertos), especiales = new Set(CONFIG.diasEspeciales), cerrados = new Set(CONFIG.diasCerrados);
+    const hoy = isoDe(new Date()), primero = CONFIG.diasAbiertos[0];
+    let seleccion = (proximaApertura(new Date()) || {}).fecha || null;
+
+    function pintarRejilla() {
+      const idi = estado.idioma;
+      cabeza.innerHTML = SEMANA_CORTA[idi].map((d, i) => `<span title="${SEMANA[idi][(i + 1) % 7]}">${d}</span>`).join('');
+      const fin = deIso(CONFIG.calendarioHasta), html = [];
+      let mesPrevio = -1;
+      for (let d = deIso(CONFIG.calendarioDesde); d <= fin; d.setDate(d.getDate() + 1)) {
+        const f = isoDe(d), mes = d.getMonth();
+        const marcaMes = mes !== mesPrevio ? `<span class="ventana-mes">${MES_CORTO[idi][mes]}</span>` : '';
+        mesPrevio = mes;
+        const clases = ['ventana'];
+        if (f === hoy) clases.push('es-hoy');
+        if (f < hoy) clases.push('es-pasado');
+        const numero = `${marcaMes}<span class="ventana-num">${d.getDate()}</span>`;
+        if (abiertos.has(f)) {
+          const esp = especiales.has(f), [desde, hasta] = horarioDe(f);
+          clases.push(esp ? 'ventana--manana' : 'ventana--tarde');
+          const etiqueta = t(esp ? 'cal.aria.manana' : 'cal.aria.tarde', { fecha: fechaLarga(d), desde, hasta }) + (f === hoy ? t('cal.aria.hoy') : '');
+          const sol = esp ? '<svg class="ventana-sol" aria-hidden="true"><use href="#i-sol"/></svg>' : '';
+          html.push(`<li><button type="button" class="${clases.join(' ')}" data-fecha="${f}" aria-pressed="${f === seleccion}" aria-label="${etiqueta}">${sol}${numero}</button></li>`);
+        } else {
+          clases.push(cerrados.has(f) ? 'ventana--cerrada' : 'ventana--apagada');
+          if (f < primero) clases.push('ventana--fuera');
+          html.push(`<li aria-hidden="true"><span class="${clases.join(' ')}">${numero}</span></li>`);
+        }
+      }
+      lista.innerHTML = html.join('');
+    }
+    function pintarPanel() {
+      if (!seleccion) { panel.innerHTML = `<p class="panel-dia-fecha">${t('cal.fin')}</p>`; return; }
+      const d = deIso(seleccion), esp = especiales.has(seleccion), [desde, hasta] = horarioDe(seleccion), pasado = seleccion < hoy;
+      const enlace = CONFIG.urlTaquilla ? `href="${CONFIG.urlTaquilla}" target="_blank" rel="noopener"` : 'href="#entradas"';
+      panel.innerHTML = `
+        <p class="panel-dia-etiqueta">${t('cal.dia.etiqueta')}</p>
+        <p class="panel-dia-fecha">${mayuscula(fechaLarga(d))}</p>
+        <p class="panel-dia-estado${esp ? ' is-manana' : ''}"><span class="punto" aria-hidden="true"></span>${pasado ? t('cal.dia.pasado') : t(esp ? 'cal.dia.manana' : 'cal.dia.tarde', { desde, hasta })}</p>
+        ${pasado ? '' : `<p class="panel-dia-detalle">${t('cal.dia.detalle')}</p><a class="btn btn-primario mt-5" ${enlace}>${t('cal.dia.cta')}</a>`}`;
+    }
+    lista.addEventListener('click', e => {
+      const b = e.target.closest('button.ventana');
+      if (!b) return;
+      seleccion = b.dataset.fecha;
+      $$('button.ventana', lista).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      pintarPanel();
+    });
+    const todo = () => { pintarRejilla(); pintarPanel(); };
+    todo();
+    escuchas.push(todo);
+  })();
+
+  /* ══════════════════════════════════════════════════════════════════
+     11 · VISOR DE LA GALERÍA (lightbox con teclado y deslizamiento)
+     ══════════════════════════════════════════════════════════════════ */
+  (function visor() {
+    const caja = $('#visor');
+    if (!caja) return;
+    const media = $('#visor-media'), pie = $('#visor-pie'), contador = $('#visor-contador');
+    const fotos = $$('.polaroid'), botones = $$('.visor-btn', caja);
+    let actual = 0, origen = null, x0 = null;
+
+    function mostrar(i) {
+      actual = (i + fotos.length) % fotos.length;
+      const p = fotos[actual], img = $('.ph-img', p);
+      media.innerHTML = '';
+      if (img && img.classList.contains('is-loaded')) {
+        const grande = new Image();
+        grande.src = img.dataset.grande || img.currentSrc || img.src;
+        grande.alt = img.alt || '';
+        media.appendChild(grande);
+      } else {
+        const copia = $('.ph', p).cloneNode(true);
+        const sobrante = copia.querySelector('img');
+        if (sobrante) sobrante.remove();
+        copia.classList.remove('aspect-square');
+        media.appendChild(copia);
+      }
+      pie.textContent = $('.polaroid-pie', p).textContent;
+      contador.textContent = t('visor.contador', { i: actual + 1, n: fotos.length });
+    }
+    function abrir(i) {
+      origen = document.activeElement;
+      mostrar(i);
+      caja.hidden = false;
+      document.documentElement.classList.add('sin-scroll');
+      botones[0].focus();
+    }
+    function cerrar() {
+      caja.hidden = true;
+      media.innerHTML = '';
+      document.documentElement.classList.remove('sin-scroll');
+      if (origen && origen.focus) origen.focus();
+    }
+    fotos.forEach((p, i) => p.addEventListener('click', () => abrir(i)));
+    caja.addEventListener('click', e => { if (e.target.closest('[data-cerrar]')) cerrar(); });
+    $('.visor-ant', caja).addEventListener('click', () => mostrar(actual - 1));
+    $('.visor-sig', caja).addEventListener('click', () => mostrar(actual + 1));
+    document.addEventListener('keydown', e => {
+      if (caja.hidden) return;
+      if (e.key === 'Escape') cerrar();
+      else if (e.key === 'ArrowLeft') mostrar(actual - 1);
+      else if (e.key === 'ArrowRight') mostrar(actual + 1);
+      else if (e.key === 'Tab') {
+        const primero = botones[0], ultimo = botones[botones.length - 1];
+        if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+      }
+    });
+    caja.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    caja.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 45) mostrar(actual + (dx < 0 ? 1 : -1));
+    });
+    escuchas.push(() => { if (!caja.hidden) mostrar(actual); });
+  })();
+
+  /* ══════════════════════════════════════════════════════════════════
+     12 · BARRA DE COMPRA EN MÓVIL (oculta en el hero, en Entradas y en el pie)
+     ══════════════════════════════════════════════════════════════════ */
+  (function barraMovil() {
+    const barra = $('#barra-movil');
+    if (!barra || !('IntersectionObserver' in window)) return;
+    const visibles = new Set();
+    const obs = new IntersectionObserver(entradas => {
+      entradas.forEach(en => { if (en.isIntersecting) visibles.add(en.target); else visibles.delete(en.target); });
+      const mostrar = visibles.size === 0;
+      barra.classList.toggle('is-visible', mostrar);
+      barra.inert = !mostrar;
+      document.documentElement.classList.toggle('con-barra', mostrar);
+    });
+    ['#inicio', '#entradas', '.pie'].forEach(s => { const el = $(s); if (el) obs.observe(el); });
+  })();
+
+  /* ══════════════════════════════════════════════════════════════════
+     13 · IDIOMA INICIAL: ?lang=eu, preferencia guardada o idioma del navegador
+     ══════════════════════════════════════════════════════════════════ */
+  const parametro = new URLSearchParams(window.location.search).get('lang');
+  const inicial = parametro && TEXTOS[parametro]
+    ? parametro
+    : (almacen.get('ge-idioma') || ((navigator.language || '').toLowerCase().startsWith('eu') ? 'eu' : 'es'));
+  if (inicial !== 'es') aplicarIdioma(inicial, false);
+})();
+</script>
+</body>
+</html>
